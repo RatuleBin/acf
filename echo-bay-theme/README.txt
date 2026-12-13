@@ -1,5 +1,5 @@
 AF ECHO BAY — INSTALLABLE WORDPRESS BLOCK THEME
-Version 1.1.3
+Version 1.2.0
 
 INSTALL
 1. In WordPress, go to Appearance > Themes > Add New Theme > Upload Theme.
