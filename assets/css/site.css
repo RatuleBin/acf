@@ -193,3 +193,33 @@ figure { margin: 0; }
 .eb-capability-list li::before { position: absolute; left: 17px; width: 5px; height: 22px; border-radius: 5px; background: var(--eb-red); content: ""; }
 @media (max-width: 900px) { .eb-main > .eb-section > .eb-capability-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .eb-main > .eb-section > .eb-capability-list { width: calc(100% - 36px); grid-template-columns: minmax(0, 1fr); gap: 9px; } }
+
+/* WordPress constrained layouts can otherwise cap full-width theme groups at contentSize. */
+.eb-main > .eb-section > .wp-block-group:not(.eb-section-heading) {
+  max-width: 1200px !important;
+}
+.eb-main > .eb-section > .wp-block-group.eb-shell,
+.eb-main > .eb-hero > .wp-block-group.eb-hero-content {
+  max-width: 1200px !important;
+}
+.eb-main > .eb-hero { width: 100% !important; max-width: none !important; }
+.eb-main > .eb-section > .eb-check-list { max-width: 920px !important; }
+.eb-main > .eb-section > .eb-capability-list { max-width: 1200px !important; }
+@media (max-width: 640px) {
+  .eb-main > .eb-section > .wp-block-group:not(.eb-section-heading),
+  .eb-main > .eb-section > .wp-block-group.eb-shell,
+  .eb-main > .eb-hero > .wp-block-group.eb-hero-content {
+    width: calc(100% - 36px) !important;
+    max-width: none !important;
+  }
+  .eb-header-row { gap: 8px; }
+  .eb-brand { gap: 6px; }
+  .eb-brand-mark { width: 44px; height: 44px; }
+  .eb-brand-name { font-size: .94rem; }
+  .eb-header-cta { gap: .35rem; min-height: 40px; padding: 9px 10px; font-size: .76rem; }
+}
+@media (max-width: 360px) {
+  .eb-shell { width: calc(100% - 28px); }
+  .eb-header-cta { padding-inline: 8px; font-size: .72rem; }
+  .eb-brand-name { font-size: .88rem; }
+}
