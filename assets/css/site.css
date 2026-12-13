@@ -271,3 +271,123 @@ figure { margin: 0; }
 }
 /* Keep page-title kickers distinct from the actual semantic headings. */
 .eb-page-content .eb-page-tagline { font-weight: 500; }
+
+/* Modern UI system: editorial hierarchy, quiet surfaces, rounded controls, and clear focus. */
+:root {
+  --eb-paper: #F3F0EC;
+  --eb-radius: 16px;
+  --eb-shadow: 0 18px 50px rgba(32, 31, 30, .10);
+}
+.eb-header {
+  position: sticky;
+  top: 0;
+  background: rgba(252, 252, 252, .97);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 4px 18px rgba(32, 31, 30, .035);
+}
+.eb-header-row { min-height: 78px; }
+.eb-brand { gap: 12px; }
+.eb-brand-mark { width: 56px; height: 56px; }
+.eb-brand-name { font-size: 1.16rem; }
+.eb-header-cta, .eb-button {
+  min-height: 48px;
+  padding-inline: 21px;
+  border-radius: 999px;
+  box-shadow: 0 7px 18px rgba(215, 29, 34, .12);
+}
+.eb-nav { background: #fff; }
+.eb-nav-list {
+  justify-content: flex-start;
+  gap: clamp(1.1rem, 2.2vw, 2rem);
+  scrollbar-width: thin;
+  scrollbar-color: #c9c2bc transparent;
+}
+.eb-nav a { position: relative; padding-block: .55rem; }
+.eb-nav a::after {
+  position: absolute;
+  right: 100%;
+  bottom: .2rem;
+  left: 0;
+  height: 2px;
+  background: var(--eb-red);
+  content: "";
+  transition: right .18s ease;
+}
+.eb-nav a:hover::after, .eb-nav a:focus-visible::after,
+.eb-nav .current-menu-item > a::after, .eb-nav .current_page_item > a::after { right: 0; }
+.eb-hero { background: #191817; }
+.eb-hero-art img { aspect-ratio: 8 / 3; object-fit: contain; }
+.eb-hero-content {
+  display: block;
+  width: min(1180px, calc(100% - 48px));
+  padding-block: clamp(2.8rem, 5.4vw, 4.8rem);
+}
+.eb-hero-eyebrow { margin-bottom: .9rem !important; }
+.eb-hero-title {
+  max-width: 960px;
+  margin: 0 0 1.15rem;
+  font-size: clamp(2.8rem, 6.3vw, 5.2rem);
+  line-height: .98;
+}
+.eb-hero-lead, .eb-hero-support, .eb-hero-content .eb-action {
+  max-width: 860px;
+  margin: 0 0 .9rem;
+  font-size: clamp(1.04rem, 1.45vw, 1.2rem);
+}
+.eb-hero-support { color: #d8d4d1; font-size: 1rem; }
+.eb-hero-content .eb-action { margin-top: 1.5rem; }
+.eb-section { padding-block: clamp(4rem, 7vw, 6.2rem); }
+.eb-section--soft { background: linear-gradient(115deg, #F5F2EE 0%, #F9F8F6 78%); }
+.eb-section-heading {
+  width: min(1180px, calc(100% - 48px));
+  max-width: 1180px;
+  margin: 0 auto 2.25rem;
+  text-align: left;
+}
+.eb-section-heading .eb-eyebrow { display: flex; align-items: center; gap: .65rem; }
+.eb-section-heading .eb-eyebrow::before { width: 28px; height: 2px; background: var(--eb-red); content: ""; }
+.eb-section-title, .eb-page h1 { letter-spacing: -.052em; }
+.eb-card { border-radius: var(--eb-radius); box-shadow: 0 6px 24px rgba(32, 31, 30, .04); }
+.eb-card-image { border-radius: var(--eb-radius) var(--eb-radius) 0 0; }
+.eb-card-image img { transition: transform .35s ease; }
+.eb-card:hover .eb-card-image img { transform: scale(1.025); }
+.eb-check-list li { border-radius: 12px; }
+.eb-cta-panel { border-radius: 20px; }
+.eb-map-wrap, .eb-footer-map { border-radius: var(--eb-radius); }
+.eb-content img, .eb-post { border-radius: var(--eb-radius); }
+.eb-contact-card { border-radius: var(--eb-radius); }
+.eb-contact-form-title { margin: 1.5rem 0 .75rem; font-size: 1.15rem; }
+.wpforms-container .wpforms-field input,
+.wpforms-container .wpforms-field textarea,
+.wpforms-container .wpforms-field select {
+  width: 100%;
+  border: 1px solid #cfc8c2 !important;
+  border-radius: 8px !important;
+  padding: .8rem .85rem !important;
+  background: #fff !important;
+  color: var(--eb-ink) !important;
+  box-shadow: none !important;
+}
+.wpforms-container .wpforms-submit {
+  min-height: 48px !important;
+  padding: .8rem 1.3rem !important;
+  border: 1px solid var(--eb-red) !important;
+  border-radius: 999px !important;
+  background: var(--eb-red) !important;
+  color: #fff !important;
+  font-weight: 800 !important;
+}
+.wpforms-container .wpforms-submit:hover { background: #B8171C !important; }
+@media (max-width: 640px) {
+  .eb-header-row { min-height: 70px; }
+  .eb-brand { gap: 8px; }
+  .eb-brand-mark { width: 46px; height: 46px; }
+  .eb-header-cta, .eb-button { min-height: 44px; padding-inline: 15px; border-radius: 999px; }
+  .eb-nav-list { justify-content: flex-start; padding-inline: 18px; gap: 1.2rem; }
+  .eb-hero-content { width: calc(100% - 36px); padding-block: 2.2rem 2.8rem; }
+  .eb-hero-title { font-size: clamp(2.5rem, 10.5vw, 4rem); }
+  .eb-section-heading { width: calc(100% - 36px); margin-bottom: 1.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .eb-card-image img { transition: none; }
+}

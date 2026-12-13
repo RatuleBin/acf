@@ -1,6 +1,6 @@
 # AF Echo Bay WordPress Theme
 
-A responsive, accessible WordPress block theme for AF Echo Bay Construction Group, built from the supplied first-copy content and image package.
+A responsive, accessible WordPress block theme for AF Echo Bay Construction Group, built from the supplied first-copy content and image package. The modern industrial/editorial UI direction is documented in `design/README.md` and reflected in the shared theme stylesheet; the clickable multi-page concept is available at `design/af-echo-bay-modern-ui.html`.
 
 ## Install
 
