@@ -1,16 +1,16 @@
 AF ECHO BAY — INSTALLABLE WORDPRESS BLOCK THEME
-Version 1.3.2
+Version 1.3.3
 
 INSTALL
 1. In WordPress, go to Appearance > Themes > Add New Theme > Upload Theme.
 2. Upload echo-bay-construction.zip, install it, and activate AF Echo Bay.
 3. On first activation—or the next administrator dashboard visit after a theme update—the theme creates the Home, About, Services, Industries, Partners, Txaa Ṅitkws, and Contact pages if they do not already exist. It imports Gutenberg content into blank pages, preserves existing page content and media, and appends readable partner text to image-only Partners pages.
-4. Existing `/txaanitkws/` pages are normalized to `/txaa-nitkws/`; WordPress keeps its old-slug redirect where available. Home is selected as the front page only if a static front page has not already been configured. During the v1.3.2 update, the theme refreshes Home only if its content exactly matches the untouched bundled v1.2 or v1.3.1 starter; edited/custom Home content is preserved.
+4. Existing `/txaanitkws/` pages are normalized to `/txaa-nitkws/`; WordPress keeps its old-slug redirect where available. Home is selected as the front page only if a static front page has not already been configured. During the v1.3.3 update, the theme refreshes Home only when it matches a known untouched legacy starter signature. It first saves a WordPress revision; custom content that does not match is preserved.
 5. Contact includes the current WPForms form shortcode, which requires WPForms and the matching form to be present.
 6. Review the pages, navigation, footer location, map, and contact email before publishing. If old Site Editor templates still display duplicate headings or raw shortcodes, activate this theme and reset those template overrides to the theme defaults.
 
 UPDATING A LIVE SITE
-Merging to GitHub does not deploy to Hostinger automatically. Upload the latest echo-bay-construction.zip through Appearance > Themes > Add New > Upload Theme, replace the installed AF Echo Bay theme when prompted, and activate it. Then visit the WordPress Dashboard once as an administrator; the theme checks for missing starter pages and applies the guarded v1.3.2 Home update only when existing Home content exactly matches the untouched v1.2 or v1.3.1 starter. If URLs still fail, save Settings > Permalinks.
+Merging to GitHub does not deploy to Hostinger automatically. Upload the latest echo-bay-construction.zip through Appearance > Themes > Add New > Upload Theme, replace the installed AF Echo Bay theme when prompted, and activate it. Then visit the site or WordPress Dashboard as an administrator; the theme runs a guarded migration on the next authenticated request. It refreshes recognized legacy Home starter content after saving a revision and preserves unmatched custom content. If URLs still fail, save Settings > Permalinks.
 
 THEME CONTENT
 - Supplied AF Echo Bay hero artwork, preserved unchanged and displayed without cropping on mobile.

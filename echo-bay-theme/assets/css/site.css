@@ -311,7 +311,7 @@ figure { margin: 0; }
 .eb-hero-art img { aspect-ratio: 8 / 3; object-fit: contain; }
 .eb-hero-content {
   display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(280px, .92fr);
+  grid-template-columns: minmax(0, 1.12fr) minmax(320px, .88fr);
   align-items: end;
   column-gap: clamp(2rem, 6vw, 6rem);
   width: min(1280px, calc(100% - 64px));
@@ -320,8 +320,8 @@ figure { margin: 0; }
 .eb-hero-eyebrow { grid-column: 1 / -1; margin-bottom: .9rem !important; }
 .eb-hero-title {
   grid-column: 1; grid-row: 2 / span 3; align-self: center;
-  max-width: 760px; margin: 0; font-size: clamp(3rem, 6.5vw, 6.1rem);
-  letter-spacing: -.07em; line-height: .94;
+  max-width: 850px; margin: 0; font-size: clamp(3rem, 5.4vw, 5.3rem);
+  letter-spacing: -.065em; line-height: .96;
 }
 .eb-hero-lead {
   grid-column: 2; grid-row: 2; max-width: 600px; margin: 0 0 .8rem;
@@ -403,7 +403,17 @@ figure { margin: 0; }
 }
 .wpforms-container .wpforms-submit { border-radius: 4px !important; }
 @media (max-width: 900px) {
-  .eb-hero-content { column-gap: 2rem; }
+  .eb-hero-content {
+    grid-template-columns: minmax(0, 1fr);
+    width: min(760px, calc(100% - 48px));
+    row-gap: .85rem;
+  }
+  .eb-hero-eyebrow, .eb-hero-title, .eb-hero-lead, .eb-hero-support, .eb-hero-content .eb-action {
+    grid-column: 1; grid-row: auto;
+  }
+  .eb-hero-title { max-width: 780px; font-size: clamp(3rem, 7vw, 4.5rem); }
+  .eb-hero-lead { margin: .35rem 0 0; }
+  .eb-hero-content .eb-action { margin-top: .5rem; }
   .eb-nav-list { justify-content: flex-start; gap: 1.2rem; }
   .eb-grid--services { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

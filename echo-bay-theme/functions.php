@@ -122,14 +122,63 @@ function af_echo_bay_get_starter_page_content( $slug ) {
 	return is_string( $content ) ? trim( $content ) : '';
 }
 
+/** Identify an untouched legacy Home page even if WordPress normalized its block markup. */
+function af_echo_bay_is_legacy_home_content( $content, $legacy_hashes ) {
+	if ( in_array( hash( 'sha256', trim( $content ) ), $legacy_hashes, true ) ) {
+		return true;
+	}
+
+	$charset    = get_bloginfo( 'charset' );
+	$plain_text = html_entity_decode(
+		wp_strip_all_tags( $content ),
+		ENT_QUOTES | ENT_HTML5,
+		$charset ? $charset : 'UTF-8'
+	);
+	$plain_text = preg_replace( '/\\s+/u', ' ', $plain_text );
+	if ( ! is_string( $plain_text ) ) {
+		return false;
+	}
+
+	// Require the full distinct legacy Home content signature, not a single phrase.
+	$required_markers = array(
+		'Building Capacity. Creating Opportunity. Delivering Projects.',
+		'Local Relationships. Proven Industry Capability.',
+		'Our Business Services Include:',
+		'Heavy Civil & Infrastructure',
+		'Electrical & Instrumentation',
+		'Water Management & Dewatering',
+		'Crane, Rigging & Heavy Lift',
+		'Millwright, Welding & Mechanical Services',
+		'Reinforcing Steel & Concrete Support',
+		'Industrial Coatings, Fireproofing & Insulation',
+		'Environmental, Remediation & Waste Management',
+		'Pipeline & Transmission Infrastructure',
+		'Quarry, Aggregate, Roads & Rail',
+		'Equipment, Logistics & Site Services',
+		'Workforce & Industrial Support',
+		'Industries We Support',
+		'Meaningful Indigenous Participation',
+		'Have a project in mind?',
+	);
+
+	foreach ( $required_markers as $marker ) {
+		if ( false === strpos( $plain_text, $marker ) ) {
+			return false;
+		}
+	}
+
+	return true;
+}
+
 /** Seed missing pages and apply guarded starter-content upgrades. */
 function af_echo_bay_create_starter_pages() {
-	if ( 5 <= (int) get_option( 'af_echo_bay_starter_content_version', 0 ) ) {
+	if ( 6 <= (int) get_option( 'af_echo_bay_starter_content_version', 0 ) ) {
 		return;
 	}
 
-	// Refresh only exact matches of bundled starter pages; never overwrite edited content.
+	// These fingerprints cover untouched starter content shipped in previous releases.
 	$legacy_home_content_hashes = array(
+		'7770ebc24ef6a23ab5af6728e2d9aa5b0092aeda4f8c0670d5f2b26908059133', // v1.1.2.
 		'e6fb23914ad3e96c9753a1063e9cae941ad58e63aff80418725fd041ee34493d', // v1.2.
 		'4ab26cd94ee4d4c5206e6eb477ff060961ef0c6f85f3dfc02bf48b49dd9f481d', // v1.3.1.
 	);
@@ -192,9 +241,12 @@ function af_echo_bay_create_starter_pages() {
 				}
 			} elseif (
 				'home' === $slug
-				&& in_array( hash( 'sha256', trim( $page->post_content ) ), $legacy_home_content_hashes, true )
+				&& af_echo_bay_is_legacy_home_content( $page->post_content, $legacy_home_content_hashes )
 			) {
-				// Upgrade only a byte-for-byte match of a prior bundled Home starter.
+				// Save a revision before replacing recognized legacy Home starter content.
+				if ( function_exists( 'wp_save_post_revision' ) ) {
+					wp_save_post_revision( $page_id );
+				}
 				$result = wp_update_post(
 					array(
 						'ID'           => $page_id,
@@ -252,13 +304,13 @@ function af_echo_bay_create_starter_pages() {
 
 	if ( $complete ) {
 		update_option( 'af_echo_bay_starter_pages_seeded', 1 );
-		update_option( 'af_echo_bay_starter_content_version', 5 );
+		update_option( 'af_echo_bay_starter_content_version', 6 );
 	}
 }
 
 /**
- * Theme updates do not fire after_switch_theme. Check for missing starter pages on
- * an administrator dashboard visit as well, then stop after successful setup.
+ * Theme updates do not fire after_switch_theme. Run guarded migrations for an
+ * authenticated administrator on the dashboard or front end, then stop after setup.
  */
 function af_echo_bay_maybe_create_starter_pages() {
 	if ( current_user_can( 'manage_options' ) ) {
@@ -266,4 +318,4 @@ function af_echo_bay_maybe_create_starter_pages() {
 	}
 }
 add_action( 'after_switch_theme', 'af_echo_bay_create_starter_pages' );
-add_action( 'admin_init', 'af_echo_bay_maybe_create_starter_pages' );
+add_action( 'init', 'af_echo_bay_maybe_create_starter_pages', 20 );

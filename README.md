@@ -6,10 +6,10 @@ A responsive WordPress block theme for AF Echo Bay. The canonical theme source i
 
 1. In WordPress, open **Appearance → Themes → Add New → Upload Theme**.
 2. Upload `echo-bay-construction.zip`, replace the installed AF Echo Bay theme if prompted, then activate it.
-3. Visit the Dashboard once as an administrator so guarded starter-page migrations can run.
+3. While signed in as an administrator, visit the Dashboard or the site front end once so guarded starter-page migrations can run.
 4. Clear the site cache and verify **Settings → Reading** points to the intended Home page.
 
-Theme version **1.3.2** updates Home only when it exactly matches the untouched bundled v1.2 or v1.3.1 starter. Edited Home content is preserved. Stale Site Editor template overrides may need to be reset if WordPress continues to show an older layout.
+Theme version **1.3.3** refreshes Home when it matches a known untouched legacy starter signature, saving a WordPress revision first. Custom content that does not match is preserved. Stale Site Editor template overrides may still need to be reset if WordPress shows an older layout.
 
 ## Rebuild the installable ZIP
 
