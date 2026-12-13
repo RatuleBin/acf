@@ -24,6 +24,7 @@ function af_echo_bay_theme_assets() {
 	$theme = wp_get_theme();
 	wp_enqueue_style( 'af-echo-bay', get_stylesheet_uri(), array(), $theme->get( 'Version' ) );
 	wp_enqueue_style( 'af-echo-bay-site', get_theme_file_uri( '/assets/css/site.css' ), array( 'af-echo-bay' ), $theme->get( 'Version' ) );
+	wp_enqueue_script( 'af-echo-bay-navigation', get_theme_file_uri( '/assets/js/navigation.js' ), array(), $theme->get( 'Version' ), true );
 }
 add_action( 'wp_enqueue_scripts', 'af_echo_bay_theme_assets' );
 
@@ -67,13 +68,11 @@ function af_echo_bay_image_shortcode( $attributes ) {
 		return '';
 	}
 
-	$loading = 'eager' === $attributes['loading'] ? 'eager' : 'lazy';
-	$class   = sanitize_html_class( $attributes['class'] );
+	$loading  = 'eager' === $attributes['loading'] ? 'eager' : 'lazy';
+	$class    = sanitize_html_class( $attributes['class'] );
 	$priority = 'eager' === $loading ? ' fetchpriority="high"' : '';
-
-	return sprintf(
-		'<figure class="eb-media %1$s"><img src="%2$s" alt="%3$s" width="%4$d" height="%5$d" loading="%6$s" decoding="async"%7$s></figure>',
-		esc_attr( $class ),
+	$img      = sprintf(
+		'<img src="%1$s" alt="%2$s" width="%3$d" height="%4$d" loading="%5$s" decoding="async"%6$s>',
 		esc_url( get_theme_file_uri( '/assets/images/' . $file ) ),
 		esc_attr( $attributes['alt'] ),
 		absint( $image[0] ),
@@ -81,6 +80,21 @@ function af_echo_bay_image_shortcode( $attributes ) {
 		esc_attr( $loading ),
 		$priority
 	);
+
+	// Serve the lossless WebP banner where supported, retaining the approved PNG fallback.
+	if ( 'png' === strtolower( pathinfo( $file, PATHINFO_EXTENSION ) ) ) {
+		$webp_file = pathinfo( $file, PATHINFO_FILENAME ) . '.webp';
+		$webp_path = get_theme_file_path( '/assets/images/' . $webp_file );
+		if ( is_file( $webp_path ) ) {
+			$img = sprintf(
+				'<picture><source srcset="%1$s" type="image/webp">%2$s</picture>',
+				esc_url( get_theme_file_uri( '/assets/images/' . $webp_file ) ),
+				$img
+			);
+		}
+	}
+
+	return sprintf( '<figure class="eb-media %1$s">%2$s</figure>', esc_attr( $class ), $img );
 }
 add_shortcode( 'echo_bay_image', 'af_echo_bay_image_shortcode' );
 
@@ -172,7 +186,7 @@ function af_echo_bay_is_legacy_home_content( $content, $legacy_hashes ) {
 
 /** Seed missing pages and apply guarded starter-content upgrades. */
 function af_echo_bay_create_starter_pages() {
-	if ( 6 <= (int) get_option( 'af_echo_bay_starter_content_version', 0 ) ) {
+	if ( 7 <= (int) get_option( 'af_echo_bay_starter_content_version', 0 ) ) {
 		return;
 	}
 
@@ -181,6 +195,7 @@ function af_echo_bay_create_starter_pages() {
 		'7770ebc24ef6a23ab5af6728e2d9aa5b0092aeda4f8c0670d5f2b26908059133', // v1.1.2.
 		'e6fb23914ad3e96c9753a1063e9cae941ad58e63aff80418725fd041ee34493d', // v1.2.
 		'4ab26cd94ee4d4c5206e6eb477ff060961ef0c6f85f3dfc02bf48b49dd9f481d', // v1.3.1.
+		'cc59ee5409f825534544fcabc4683e827cc995084c6f0ea4d4ccc84fe9bd7538', // v1.3.3.
 	);
 
 	$pages = array(
@@ -304,7 +319,7 @@ function af_echo_bay_create_starter_pages() {
 
 	if ( $complete ) {
 		update_option( 'af_echo_bay_starter_pages_seeded', 1 );
-		update_option( 'af_echo_bay_starter_content_version', 6 );
+		update_option( 'af_echo_bay_starter_content_version', 7 );
 	}
 }
 

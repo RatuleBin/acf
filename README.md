@@ -13,7 +13,7 @@ For folder-based deployment, select `echo-bay-theme/` as the theme folder. Do no
 3. While signed in as an administrator, visit the Dashboard or the site front end once so guarded starter-page migrations can run.
 4. Clear the site cache and verify **Settings → Reading** points to the intended Home page.
 
-Theme version **1.3.3** refreshes Home when it matches a known untouched legacy starter signature, saving a WordPress revision first. Custom content that does not match is preserved. Stale Site Editor template overrides may still need to be reset if WordPress shows an older layout.
+Theme version **1.3.4** refreshes Home when it matches a known untouched legacy starter signature, including the exact v1.3.3 starter, saving a WordPress revision first. Custom content that does not match is preserved. The update also introduces a compact split hero, dual project/partner calls to action, responsive native mobile navigation, simplified home service cards, and a lossless WebP hero source with PNG fallback. Stale Site Editor template overrides may still need to be reset if WordPress shows an older layout.
 
 ## Rebuild the installable ZIP
 
