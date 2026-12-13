@@ -152,6 +152,98 @@
     @media (prefers-reduced-motion: reduce) {
       *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; transition-duration:.01ms !important; }
     }
+
+    /* Refined editorial refresh across Home, About, Services, Industries, Partners, Txaa Ṅitkws and Contact. */
+    :root { --sand:#F3F1EE; --line:#DDD8D2; --radius:6px; --shadow:none; --max:1280px; }
+    body { background:#FCFCFC; letter-spacing:-.008em; }
+    .utility { background:#201F1E; }
+    .utility .shell { min-height:30px; letter-spacing:.04em; }
+    .site-header { background:rgba(252,252,252,.98); border-bottom:1px solid #e9e6e2; box-shadow:none; }
+    .header-row { min-height:74px; gap:1.5rem; }
+    .brand img { width:48px; height:48px; }
+    .brand-name strong { font-size:1rem; letter-spacing:-.04em; }
+    .brand-name small { font-size:.58rem; letter-spacing:.12em; }
+    .nav { gap:clamp(.7rem,1.45vw,1.3rem); }
+    .nav button { font-size:.84rem; font-weight:650; }
+    .nav .nav-cta { border-radius:4px; padding:.68rem .9rem; }
+    .hero-banner { background:#201F1E; }
+    .hero-banner img { width:min(100%,1600px); max-height:none; object-fit:contain; }
+    .view[data-view="home"] .hero-banner + .hero-copy {
+      display:grid; grid-template-columns:minmax(0,1.08fr) minmax(290px,.92fr); align-items:end; gap:0 clamp(2rem,6vw,6rem);
+      width:100%; max-width:none; padding:clamp(3.2rem,6vw,5.2rem) max(22px,calc((100vw - 1280px)/2));
+      color:#fff; background:#201F1E;
+    }
+    .hero-copy .eyebrow { grid-column:1/-1; }
+    .hero-copy h1 { grid-column:1; grid-row:2/span 2; margin:.5rem 0 0; max-width:740px; font-size:clamp(3rem,6.4vw,6rem); line-height:.94; letter-spacing:-.075em; }
+    .hero-copy .lead { grid-column:2; grid-row:2; margin:0 0 .8rem; color:#e2dedb; font-size:clamp(1.05rem,1.35vw,1.2rem); }
+    .hero-copy .actions { grid-column:2; grid-row:3; align-self:start; margin-top:1rem; }
+    .eyebrow { gap:.55rem; font-size:.68rem; letter-spacing:.16em; }
+    .eyebrow::before { width:22px; height:2px; }
+    h1 { letter-spacing:-.065em; }
+    h2 { font-size:clamp(2rem,3.5vw,3.7rem); line-height:1.02; letter-spacing:-.06em; }
+    h3 { letter-spacing:-.035em; }
+    .button { min-height:46px; border-radius:4px; padding:.72rem 1rem; box-shadow:none; transition:background .16s ease,border-color .16s ease; }
+    .button:hover { transform:none; }
+    .button.secondary { background:transparent; border-color:rgba(32,31,30,.24); }
+    .section { padding:clamp(4rem,7vw,7rem) 0; }
+    .section.soft { background:#F3F1EE; }
+    .section-header { align-items:end; border-bottom:1px solid var(--line); padding-bottom:1.35rem; margin-bottom:1.7rem; }
+    .section-header h2 { max-width:700px; margin:.6rem 0 0; }
+    .section-header p { max-width:400px; margin:0; }
+    .grid { gap:clamp(1rem,2vw,1.6rem); }
+    .card { border:0; border-bottom:1px solid var(--line); border-radius:0; background:transparent; box-shadow:none; }
+    .card-body { padding:1.05rem 0 1.25rem; }
+    .card p { font-size:.92rem; }
+    .card-image { aspect-ratio:16/10; border-radius:4px; }
+    .card-image img { transition:transform .35s ease; }
+    .service-card { transition:none; }
+    .service-card:hover { transform:none; box-shadow:none; }
+    .service-card:hover .card-image img { transform:scale(1.025); }
+    .number { width:auto; height:auto; margin-bottom:.65rem; border-radius:0; color:var(--red); background:none; font-size:.7rem; letter-spacing:.12em; }
+    .split { gap:clamp(2rem,7vw,7rem); }
+    .split-photo { border-radius:4px; box-shadow:none; }
+    .split-photo img { max-height:600px; }
+    .check-list { gap:0 1.5rem; }
+    .check-list li { padding:.9rem .5rem .9rem 1.4rem; border-bottom:1px solid var(--line); color:#453F3D; }
+    .check-list li::before { left:0; }
+    .partner-card { border-top:2px solid var(--red); padding:1.1rem 0 1.35rem; }
+    .partner-card .index { font-size:.65rem; letter-spacing:.16em; }
+    .page-intro { padding:clamp(3.8rem,7vw,6.5rem) 0 2.5rem; background:#F3F1EE; border-bottom:1px solid var(--line); }
+    .page-intro .shell { position:relative; }
+    .breadcrumbs { margin-bottom:1.4rem; font-size:.72rem; letter-spacing:.04em; }
+    .page-intro h1 { max-width:1000px; margin:.65rem 0 1rem; font-size:clamp(3rem,6vw,5.8rem); line-height:.94; letter-spacing:-.075em; }
+    .page-intro .lead { max-width:800px; margin-bottom:0; font-size:clamp(1.08rem,1.55vw,1.25rem); }
+    .form-preview { gap:1rem; padding:1.35rem; border:1px solid var(--line); border-radius:4px; background:#fff; box-shadow:none; }
+    input,textarea { border-radius:4px; }
+    .info-box { border-radius:0 4px 4px 0; }
+    .cta-band { border-radius:4px; }
+    .site-footer { padding:4rem 0 1.5rem; }
+    .footer-grid { gap:clamp(2rem,6vw,6rem); }
+    .footer-title { letter-spacing:-.03em; }
+    .prototype-badge { border-radius:4px; box-shadow:0 4px 16px rgba(0,0,0,.08); }
+    @media (max-width:980px) {
+      .nav { gap:.55rem; }
+      .nav button { font-size:.76rem; }
+      .view[data-view="home"] .hero-banner + .hero-copy { gap:0 2rem; }
+      .grid.three { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    }
+    @media (max-width:760px) {
+      .header-row { min-height:66px; }
+      .brand img { width:42px; height:42px; }
+      .view[data-view="home"] .hero-banner + .hero-copy { grid-template-columns:minmax(0,1fr); gap:.8rem; padding:2.5rem 15px 3rem; }
+      .hero-copy .eyebrow,.hero-copy h1,.hero-copy .lead,.hero-copy .actions { grid-column:1; grid-row:auto; }
+      .hero-copy h1 { font-size:clamp(2.8rem,11vw,4.15rem); }
+      .hero-copy .lead { margin-top:.4rem; }
+      .section-header { display:block; }
+      .section-header p { margin-top:.8rem; }
+      .grid.two,.grid.three,.grid.four { grid-template-columns:1fr; }
+      .page-intro { padding:3rem 0 2rem; }
+      .page-intro h1 { font-size:clamp(2.65rem,11vw,4rem); }
+      .split { grid-template-columns:1fr; }
+      .split-photo { order:0; }
+      .check-list { grid-template-columns:1fr; }
+      .cta-band { align-items:flex-start; }
+    }
   </style>
 </head>
 <body>
