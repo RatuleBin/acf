@@ -84,9 +84,35 @@ function af_echo_bay_image_shortcode( $attributes ) {
 }
 add_shortcode( 'echo_bay_image', 'af_echo_bay_image_shortcode' );
 
-/** Seed missing supplied pages once, without overwriting pages or front-page settings. */
+/** Treat empty Gutenberg wrappers as blank while preserving authored text and media. */
+function af_echo_bay_page_content_is_blank( $content ) {
+	$content_without_block_comments = preg_replace( '/<!--.*?-->/s', '', (string) $content );
+	$has_media = preg_match( '/<(img|video|audio|iframe|svg|figure)\b/i', $content );
+	$has_shortcode = preg_match( '/\[(gallery|video|audio|embed|echo_bay_image)\b/i', $content );
+	$plain_text = trim( wp_strip_all_tags( $content_without_block_comments ) );
+
+	return '' === $plain_text && ! $has_media && ! $has_shortcode;
+}
+
+/** Read the bundled WordPress block content for one of the approved starter page slugs. */
+function af_echo_bay_get_starter_page_content( $slug ) {
+	$allowed_slugs = array( 'home', 'about', 'services', 'industries', 'partners', 'txaa-nitkws', 'contact' );
+	if ( ! in_array( $slug, $allowed_slugs, true ) ) {
+		return '';
+	}
+
+	$path = get_theme_file_path( '/starter-content/' . $slug . '.html' );
+	if ( ! is_readable( $path ) ) {
+		return '';
+	}
+
+	$content = file_get_contents( $path );
+	return is_string( $content ) ? trim( $content ) : '';
+}
+
+/** Seed pages and migrate blank starter pages to editable block content. */
 function af_echo_bay_create_starter_pages() {
-	if ( get_option( 'af_echo_bay_starter_pages_seeded' ) ) {
+	if ( 2 <= (int) get_option( 'af_echo_bay_starter_content_version', 0 ) ) {
 		return;
 	}
 
@@ -101,11 +127,33 @@ function af_echo_bay_create_starter_pages() {
 	);
 	$home_id = 0;
 	$complete = true;
+
 	foreach ( $pages as $slug => $title ) {
+		$content = af_echo_bay_get_starter_page_content( $slug );
+		if ( '' === $content ) {
+			$complete = false;
+			continue;
+		}
+
 		$page = get_page_by_path( $slug, OBJECT, 'page' );
 		if ( $page ) {
+			$page_id = (int) $page->ID;
 			if ( 'home' === $slug ) {
-				$home_id = (int) $page->ID;
+				$home_id = $page_id;
+			}
+
+			// Only restore pages that are blank; never replace existing editor content.
+			if ( af_echo_bay_page_content_is_blank( $page->post_content ) ) {
+				$result = wp_update_post(
+					array(
+						'ID'           => $page_id,
+						'post_content' => $content,
+					),
+					true
+				);
+				if ( is_wp_error( $result ) || ! $result ) {
+					$complete = false;
+				}
 			}
 			continue;
 		}
@@ -116,7 +164,7 @@ function af_echo_bay_create_starter_pages() {
 				'post_status'  => 'publish',
 				'post_title'   => $title,
 				'post_name'    => $slug,
-				'post_content' => '',
+				'post_content' => $content,
 			),
 			true
 		);
@@ -136,6 +184,7 @@ function af_echo_bay_create_starter_pages() {
 
 	if ( $complete ) {
 		update_option( 'af_echo_bay_starter_pages_seeded', 1 );
+		update_option( 'af_echo_bay_starter_content_version', 2 );
 	}
 }
 

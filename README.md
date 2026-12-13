@@ -6,13 +6,13 @@ A responsive, accessible WordPress block theme for AF Echo Bay Construction Grou
 
 - **WordPress dashboard:** upload `echo-bay-construction.zip` from **Appearance → Themes → Add New → Upload Theme**.
 - **Manual install:** copy the theme folder into `wp-content/themes/` and activate **AF Echo Bay**.
-- On first activation—or the next administrator dashboard visit after a theme update—the theme creates the Home, About, Services, Industries, Partners, Txaa Ṅitkws, and Contact pages if they do not already exist. It sets Home as the front page only when the site does not already have a selected static front page.
+- On first activation—or the next administrator dashboard visit after a theme update—the theme creates the Home, About, Services, Industries, Partners, Txaa Ṅitkws, and Contact pages if they do not already exist. It imports the supplied Gutenberg blocks into blank starter pages so content is stored in WordPress, not only in theme templates. It preserves non-empty page content and sets Home as the front page only when the site does not already have a selected static front page.
 
 The repository root is also a complete theme folder, with `style.css` and `theme.json` at its root. `echo-bay-theme/` contains the same installable theme source for earlier folder-based workflows.
 
 ## Updating a live WordPress site
 
-Merging changes to GitHub does **not** deploy them to Hostinger automatically; this repository has no Hostinger deployment workflow. After a theme update is approved, upload the latest `echo-bay-construction.zip` in WordPress under **Appearance → Themes → Add New → Upload Theme**, replace the installed AF Echo Bay theme when prompted, and activate it. Then visit the WordPress Dashboard once as an administrator so the theme can create any missing starter pages. Check **Settings → Reading** and **Settings → Permalinks** if the live homepage or page URLs still point to older settings.
+Merging changes to GitHub does **not** deploy them to Hostinger automatically; this repository has no Hostinger deployment workflow. After a theme update is approved, upload the latest `echo-bay-construction.zip` in WordPress under **Appearance → Themes → Add New → Upload Theme**, replace the installed AF Echo Bay theme when prompted, and activate it. Then visit the WordPress Dashboard once as an administrator so the theme can create missing pages and restore content into blank starter pages. Check **Settings → Reading** and **Settings → Permalinks** if the live homepage or page URLs still point to older settings. WordPress may also have saved old Site Editor templates in its database; reset only stale template overrides to the theme defaults if they keep showing old layouts/content.
 
 ## What is included
 
