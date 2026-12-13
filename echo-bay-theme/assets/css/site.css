@@ -456,3 +456,43 @@ figure { margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   .eb-card-image img { transition: none; }
 }
+
+/* Home composition inspired by the supplied architecture/construction reference. */
+.eb-hero-art img { display: block; width: 100%; max-height: none; aspect-ratio: 8 / 3; object-fit: contain; }
+.eb-hero-content { padding-block: clamp(3.4rem, 6vw, 5.5rem); }
+.eb-grid--home-industries { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.eb-grid--home-services { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.eb-grid--home-industries .eb-card-image img,
+.eb-grid--home-services .eb-card-image img { height: clamp(210px, 22vw, 310px); }
+.eb-grid--home-industries .eb-card,
+.eb-grid--home-services .eb-card { padding-bottom: 1.45rem; }
+.eb-section--industries { background: #fff; }
+.eb-section--dark { background: #151514; color: #fff; }
+.eb-section--dark .eb-section-title,
+.eb-section--dark .eb-card-title,
+.eb-section--dark h2,
+.eb-section--dark h3 { color: #fff; }
+.eb-section--dark p { color: #d5d1ce; }
+.eb-section--dark .eb-lead { color: #f2efed !important; }
+.eb-section--dark .eb-eyebrow { color: #f29a94; }
+.eb-section--dark .eb-eyebrow::before { background: #f29a94; }
+.eb-section--dark .eb-feature-grid { align-items: center; }
+.eb-section--dark .eb-feature-image img { min-height: 360px; max-height: 520px; object-fit: cover; }
+.eb-section--dark .eb-button--light {
+  border-color: #fff; background: #fff; color: #201F1E !important;
+}
+.eb-section--dark .eb-button--light:hover { border-color: #e5e1dd; background: #e5e1dd; color: #201F1E !important; }
+.eb-section--services .eb-section-heading { margin-bottom: 2.3rem; }
+.eb-section--services .eb-text-link { display: inline-flex; margin-top: 1.5rem; color: var(--eb-ink); font-weight: 750; text-decoration-thickness: 1px; text-underline-offset: .3em; }
+.eb-section--services .eb-text-link:hover { color: var(--eb-red); }
+.eb-cta-panel { gap: 2.5rem; }
+.eb-cta-panel .eb-cta-copy { max-width: 800px; }
+@media (max-width: 900px) {
+  .eb-grid--home-industries, .eb-grid--home-services { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .eb-grid--home-industries, .eb-grid--home-services { grid-template-columns: minmax(0, 1fr); }
+  .eb-grid--home-industries .eb-card-image img,
+  .eb-grid--home-services .eb-card-image img { height: 230px; }
+  .eb-section--dark .eb-feature-image img { min-height: 230px; max-height: 330px; }
+}

@@ -244,6 +244,41 @@
       .check-list { grid-template-columns:1fr; }
       .cta-band { align-items:flex-start; }
     }
+
+    /* Architecture-led home composition using approved Echo Bay imagery and copy. */
+    .view[data-view="home"] .hero-banner img { width:100%; }
+    .view[data-view="home"] .hero-copy { align-items:center; }
+    .hero-copy h1 { grid-row:2/span 2; }
+    .hero-summary { grid-column:2; grid-row:2/span 2; max-width:600px; }
+    .hero-copy .lead { max-width:600px; margin:0 0 .8rem; }
+    .hero-copy .actions { grid-column:auto; grid-row:auto; margin-top:1.15rem; }
+    .hero-support { margin:0; color:#c8c3bf; font-size:.94rem; }
+    .home-industries { background:#fff; }
+    .home-industries .card-image, .home-services .card-image { aspect-ratio: 4 / 3; }
+    .home-industries .card-image img, .home-services .card-image img { height:100%; min-height:220px; object-fit:cover; }
+    .home-industries .card-body, .home-services .card-body { padding:1rem 0 1.25rem; }
+    .home-story { padding-block:clamp(3.8rem,7vw,6.5rem); }
+    .home-story .split { grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+    .home-story .split-photo { height:100%; min-height:360px; }
+    .home-story .split-photo img { height:100%; min-height:360px; object-fit:cover; }
+    .home-approach .section-header { align-items:end; }
+    .approach-grid article { padding:1.3rem 0 0; border-top:1px solid var(--line); }
+    .approach-grid p { max-width:360px; margin-bottom:0; color:var(--muted); }
+    .section-action { display:flex; justify-content:flex-end; margin-top:1.4rem; }
+    .text-link { border:0; border-bottom:1px solid #98918d; padding:.3rem 0; background:none; color:var(--ink); font-size:.86rem; font-weight:750; cursor:pointer; }
+    .text-link:hover { color:var(--red); border-color:var(--red); }
+    .home-story .button.secondary { border-color:rgba(255,255,255,.55); color:#fff; }
+    .home-story .button.secondary:hover { background:#fff; color:#201F1E; }
+    @media (max-width:760px) {
+      .hero-copy h1 { grid-row:auto; }
+      .hero-summary { grid-column:1; grid-row:auto; }
+      .hero-copy .lead { margin-top:.4rem; }
+      .home-story .split { grid-template-columns:1fr; }
+      .home-story .split-photo { min-height:230px; order:0; }
+      .home-story .split-photo img { min-height:230px; max-height:330px; }
+      .home-industries .card-image img, .home-services .card-image img { min-height:230px; }
+      .section-action { justify-content:flex-start; }
+    }
   </style>
 </head>
 <body>
@@ -273,31 +308,48 @@
       <div class="shell hero-copy">
         <div class="eyebrow">Nisga’a Territory · Northwest British Columbia</div>
         <h1>Building Capacity.<br>Creating Opportunity.<br>Delivering Projects.</h1>
-        <p class="lead">AF Echo Bay is a Nisga’a-connected business focused on creating meaningful Indigenous participation in construction, infrastructure, energy, mining and industrial projects throughout Nisga’a Territory and Northwest British Columbia. We connect project owners and prime contractors with experienced industry partners, specialized construction capability, equipment, workforce and regional knowledge.</p>
-        <div class="actions"><button class="button" data-page-link="contact">Discuss a Project <span aria-hidden="true">→</span></button><button class="button secondary" data-page-link="services">Explore Services</button></div>
+        <div class="hero-summary">
+          <p class="lead">AF Echo Bay is a Nisga’a-connected business focused on creating meaningful Indigenous participation in construction, infrastructure, energy, mining and industrial projects throughout Nisga’a Territory and Northwest British Columbia.</p>
+          <p class="hero-support">We connect project owners and prime contractors with experienced industry partners, specialized construction capability, equipment, workforce and regional knowledge.</p>
+          <div class="actions"><button class="button" data-page-link="contact">Discuss a Project <span aria-hidden="true">→</span></button><button class="button secondary" data-page-link="services">Explore Services</button></div>
+        </div>
       </div>
-      <section class="section soft"><div class="shell">
-        <div class="section-header"><div><div class="eyebrow">Our approach</div><h2>Local relationships.<br>Proven industry capability.</h2></div><p>Major projects need strong relationships, experienced contractors and a practical understanding of how work gets delivered in the region.</p></div>
-        <p class="lead">AF Echo Bay brings those elements together. Our network supports a broad range of industrial and construction requirements—from heavy civil and electrical work to water management, cranes, millwright services, reinforcing steel, environmental services, roads, rail, quarry materials and specialized site support.</p>
-      </div></section>
-      <section class="section"><div class="shell">
-        <div class="section-header"><div><div class="eyebrow">Capabilities</div><h2>Our business services include</h2></div><p>Connected expertise across the scopes required to plan, build and support complex projects.</p></div>
-        <ul class="check-list"><li>Heavy Civil &amp; Infrastructure</li><li>Electrical &amp; Instrumentation</li><li>Water Management &amp; Dewatering</li><li>Crane, Rigging &amp; Heavy Lift</li><li>Millwright, Welding &amp; Mechanical Services</li><li>Reinforcing Steel &amp; Concrete Support</li><li>Industrial Coatings, Fireproofing &amp; Insulation</li><li>Environmental, Remediation &amp; Waste Management</li><li>Pipeline &amp; Transmission Infrastructure</li><li>Quarry, Aggregate, Roads &amp; Rail</li><li>Equipment, Logistics &amp; Site Services</li><li>Workforce &amp; Industrial Support</li></ul>
-      </div></section>
-      <section class="section soft"><div class="shell">
+
+      <section class="section home-industries"><div class="shell">
         <div class="section-header"><div><div class="eyebrow">Where we work</div><h2>Industries we support</h2></div><p>Regional capability serving the sectors shaping Northwest British Columbia.</p></div>
-        <div class="grid four">
-          <article class="card"><div class="card-body"><span class="number">01</span><h3>LNG &amp; Energy</h3><p>Natural gas, pipelines, power, transmission and industrial facilities.</p></div></article>
-          <article class="card"><div class="card-body"><span class="number">02</span><h3>Mining &amp; Natural Resources</h3><p>Mine development, water, roads, aggregate and environmental work.</p></div></article>
-          <article class="card"><div class="card-body"><span class="number">03</span><h3>Transportation &amp; Infrastructure</h3><p>Roads, rail, marine works, utilities and community infrastructure.</p></div></article>
-          <article class="card"><div class="card-body"><span class="number">04</span><h3>Industrial Construction &amp; Maintenance</h3><p>New construction, expansions, shutdowns and long-term operations.</p></div></article>
+        <div class="grid three">
+          <article class="card"><div class="card-image"><img src="/assets/images/pipeline-transmission.webp" alt="Pipeline and transmission infrastructure in Northwest BC" loading="lazy"></div><div class="card-body"><span class="number">01 / ENERGY</span><h3>LNG &amp; Energy</h3><p>Natural gas, pipelines, power, transmission and industrial facilities.</p></div></article>
+          <article class="card"><div class="card-image"><img src="/assets/images/heavy-civil-quarry.webp" alt="Heavy civil construction equipment at a Northwest BC site" loading="lazy"></div><div class="card-body"><span class="number">02 / RESOURCES</span><h3>Mining &amp; Natural Resources</h3><p>Mine development, water, roads, aggregate and environmental work.</p></div></article>
+          <article class="card"><div class="card-image"><img src="/assets/images/crane-heavy-lift.webp" alt="Crane supporting infrastructure construction" loading="lazy"></div><div class="card-body"><span class="number">03 / INFRASTRUCTURE</span><h3>Transportation &amp; Infrastructure</h3><p>Roads, rail, marine works, utilities and community infrastructure.</p></div></article>
+        </div>
+        <div class="section-action"><button class="text-link" data-page-link="industries">View all industries <span aria-hidden="true">→</span></button></div>
+      </div></section>
+
+      <section class="section dark home-story"><div class="shell split">
+        <div class="split-photo"><img src="/assets/images/about-northwest-bc.webp" alt="Northwest British Columbia landscape with construction activity" loading="lazy"></div>
+        <div><div class="eyebrow">Creating opportunity</div><h2>Meaningful Indigenous participation.</h2><p class="lead">Our focus is on commercially meaningful participation that creates lasting value through Indigenous business opportunities, employment, training, capacity development and long-term industry relationships.</p><p>For project owners and contractors, AF Echo Bay provides a practical connection between regional relationships and the specialized capability required to execute work safely and effectively.</p><button class="button secondary" data-page-link="about">About AF Echo Bay <span aria-hidden="true">→</span></button></div>
+      </div></section>
+
+      <section class="section soft home-services"><div class="shell">
+        <div class="section-header"><div><div class="eyebrow">Connected capability</div><h2>Our business services</h2></div><p>Specialized expertise for construction, infrastructure and industrial projects.</p></div>
+        <div class="grid three">
+          <article class="card service-card"><div class="card-image"><img src="/assets/images/heavy-civil-quarry.webp" alt="Heavy civil construction equipment at a Northwest BC site" loading="lazy"></div><div class="card-body"><span class="number">01 / CIVIL</span><h3>Heavy Civil &amp; Infrastructure</h3><p>Site preparation, earthworks, excavation, access roads, drainage and industrial site development.</p></div></article>
+          <article class="card service-card"><div class="card-image"><img src="/assets/images/electrical-instrumentation.webp" alt="Electrical substation and industrial power infrastructure" loading="lazy"></div><div class="card-body"><span class="number">02 / ELECTRICAL</span><h3>Electrical &amp; Instrumentation</h3><p>Electrical engineering and construction, instrumentation, controls, fibre optics, hydrovac and logistics.</p></div></article>
+          <article class="card service-card"><div class="card-image"><img src="/assets/images/water-management-dewatering.webp" alt="Water management and dewatering equipment at an industrial site" loading="lazy"></div><div class="card-body"><span class="number">03 / WATER</span><h3>Water Management &amp; Dewatering</h3><p>Wellpoint dewatering, hydrotesting, filtration, river diversion, water transfer and water treatment.</p></div></article>
+        </div>
+        <div class="section-action"><button class="text-link" data-page-link="services">Explore all services <span aria-hidden="true">→</span></button></div>
+      </div></section>
+
+      <section class="section home-approach"><div class="shell">
+        <div class="section-header"><div><div class="eyebrow">Our approach</div><h2>Local relationships. Proven industry capability.</h2></div><p>Major projects need strong relationships, experienced contractors and a practical understanding of how work gets delivered in the region.</p></div>
+        <div class="grid three approach-grid">
+          <article><span class="number">01</span><h3>Partnership-driven</h3><p>We develop relationships with experienced companies whose capabilities can be matched to specific project requirements.</p></article>
+          <article><span class="number">02</span><h3>Regionally connected</h3><p>Our approach connects major development in Northwest British Columbia with regional relationships and opportunity.</p></article>
+          <article><span class="number">03</span><h3>Multi-discipline capability</h3><p>Project teams can access a broad range of construction and industrial expertise across specialized scopes.</p></article>
         </div>
       </div></section>
-      <section class="section"><div class="shell split">
-        <div><div class="eyebrow">Creating opportunity</div><h2>Meaningful Indigenous participation.</h2><p class="lead">Our focus is on commercially meaningful participation that creates lasting value through Indigenous business opportunities, employment, training, capacity development and long-term industry relationships.</p><p>For project owners and contractors, AF Echo Bay provides a practical connection between regional relationships and the specialized capability required to execute work safely and effectively.</p><button class="button secondary" data-page-link="about">About AF Echo Bay →</button></div>
-        <div class="split-photo"><img src="/assets/images/about-northwest-bc.webp" alt="Northwest British Columbia landscape and construction activity" loading="lazy"></div>
-      </div></section>
-      <section class="section dark"><div class="shell cta-band"><div><div class="eyebrow" style="color:#F58D90">Start a conversation</div><h2>Have a project in mind?</h2><p>Talk with AF Echo Bay about project needs, regional partnerships and specialized capabilities.</p></div><button class="button" data-page-link="contact">Discuss a Project →</button></div></section>
+
+      <section class="section dark"><div class="shell cta-band"><div><div class="eyebrow">Start a conversation</div><h2>Have a project in mind?</h2><p>Talk with AF Echo Bay about project needs, regional partnerships and specialized capabilities.</p></div><button class="button" data-page-link="contact">Discuss a Project <span aria-hidden="true">→</span></button></div></section>
     </section>
 
     <section class="view" id="view-about" data-view="about">
