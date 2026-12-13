@@ -122,11 +122,14 @@ function af_echo_bay_get_starter_page_content( $slug ) {
 	return is_string( $content ) ? trim( $content ) : '';
 }
 
-/** Seed pages and migrate blank starter pages to editable block content. */
+/** Seed missing pages and apply guarded starter-content upgrades. */
 function af_echo_bay_create_starter_pages() {
-	if ( 3 <= (int) get_option( 'af_echo_bay_starter_content_version', 0 ) ) {
+	if ( 4 <= (int) get_option( 'af_echo_bay_starter_content_version', 0 ) ) {
 		return;
 	}
+
+	// Refresh only the untouched bundled v1.2 Home page; never overwrite edited content.
+	$legacy_home_content_hash = 'e6fb23914ad3e96c9753a1063e9cae941ad58e63aff80418725fd041ee34493d';
 
 	$pages = array(
 		'home'        => 'Home',
@@ -185,6 +188,21 @@ function af_echo_bay_create_starter_pages() {
 					$complete = false;
 				}
 			} elseif (
+				'home' === $slug
+				&& hash_equals( $legacy_home_content_hash, hash( 'sha256', trim( $page->post_content ) ) )
+			) {
+				// Upgrade only a byte-for-byte match of the prior bundled Home starter.
+				$result = wp_update_post(
+					array(
+						'ID'           => $page_id,
+						'post_content' => $content,
+					),
+					true
+				);
+				if ( is_wp_error( $result ) || ! $result ) {
+					$complete = false;
+				}
+			} elseif (
 				'partners' === $slug
 				&& af_echo_bay_page_content_is_media_only( $page->post_content )
 				&& false === strpos( $page->post_content, 'af-echo-bay-partner-details-v1' )
@@ -231,7 +249,7 @@ function af_echo_bay_create_starter_pages() {
 
 	if ( $complete ) {
 		update_option( 'af_echo_bay_starter_pages_seeded', 1 );
-		update_option( 'af_echo_bay_starter_content_version', 3 );
+		update_option( 'af_echo_bay_starter_content_version', 4 );
 	}
 }
 
