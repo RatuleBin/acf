@@ -1,11 +1,12 @@
 AF ECHO BAY — INSTALLABLE WORDPRESS BLOCK THEME
-Version 1.1.1
+Version 1.1.2
 
 INSTALL
 1. In WordPress, go to Appearance > Themes > Add New Theme > Upload Theme.
 2. Upload echo-bay-construction.zip, install it, and activate AF Echo Bay.
-3. On first activation—or the next administrator dashboard visit after a theme update—the theme creates the Home, About, Services, Industries, Partners, Txaa Ṅitkws, and Contact pages if they do not already exist. Home is selected as the front page only when a static front page has not already been configured.
-4. Review the pages, navigation, footer location, map, and contact email before publishing.
+3. On first activation—or the next administrator dashboard visit after a theme update—the theme creates the Home, About, Services, Industries, Partners, Txaa Ṅitkws, and Contact pages if they do not already exist. It imports the supplied Gutenberg block content into blank starter pages and preserves non-empty page content.
+4. Home is selected as the front page only if a static front page has not already been configured.
+5. Review the pages, navigation, footer location, map, and contact email before publishing. If old Site Editor templates still display, reset those template overrides to the theme defaults.
 
 UPDATING A LIVE SITE
 Merging to GitHub does not deploy to Hostinger automatically. Upload the latest echo-bay-construction.zip through Appearance > Themes > Add New > Upload Theme, replace the installed AF Echo Bay theme when prompted, and activate it. Then visit the WordPress Dashboard once as an administrator; the theme checks for missing starter pages there. If URLs still fail, save Settings > Permalinks.
