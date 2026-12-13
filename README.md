@@ -1,6 +1,10 @@
 # AF Echo Bay WordPress Theme
 
-A responsive WordPress block theme for AF Echo Bay. The canonical theme source is in `echo-bay-theme/`; `echo-bay-construction.zip` is the installable package built from that folder.
+A responsive WordPress block theme for AF Echo Bay. The canonical theme source is in `echo-bay-theme/`; `echo-bay-construction.zip` is the installable package built from that folder. This repository contains only the AF Echo Bay theme.
+
+## Choose the deployment folder
+
+For folder-based deployment, select `echo-bay-theme/` as the theme folder. Do not select the repository root: it contains project documentation and build files, and is not itself a WordPress theme. If the deployment flow accepts an archive instead, use `echo-bay-construction.zip`; it contains one theme folder with `style.css` at its root.
 
 ## Install or update
 
