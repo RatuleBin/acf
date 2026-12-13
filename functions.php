@@ -124,12 +124,15 @@ function af_echo_bay_get_starter_page_content( $slug ) {
 
 /** Seed missing pages and apply guarded starter-content upgrades. */
 function af_echo_bay_create_starter_pages() {
-	if ( 4 <= (int) get_option( 'af_echo_bay_starter_content_version', 0 ) ) {
+	if ( 5 <= (int) get_option( 'af_echo_bay_starter_content_version', 0 ) ) {
 		return;
 	}
 
-	// Refresh only the untouched bundled v1.2 Home page; never overwrite edited content.
-	$legacy_home_content_hash = 'e6fb23914ad3e96c9753a1063e9cae941ad58e63aff80418725fd041ee34493d';
+	// Refresh only exact matches of bundled starter pages; never overwrite edited content.
+	$legacy_home_content_hashes = array(
+		'e6fb23914ad3e96c9753a1063e9cae941ad58e63aff80418725fd041ee34493d', // v1.2.
+		'4ab26cd94ee4d4c5206e6eb477ff060961ef0c6f85f3dfc02bf48b49dd9f481d', // v1.3.1.
+	);
 
 	$pages = array(
 		'home'        => 'Home',
@@ -189,9 +192,9 @@ function af_echo_bay_create_starter_pages() {
 				}
 			} elseif (
 				'home' === $slug
-				&& hash_equals( $legacy_home_content_hash, hash( 'sha256', trim( $page->post_content ) ) )
+				&& in_array( hash( 'sha256', trim( $page->post_content ) ), $legacy_home_content_hashes, true )
 			) {
-				// Upgrade only a byte-for-byte match of the prior bundled Home starter.
+				// Upgrade only a byte-for-byte match of a prior bundled Home starter.
 				$result = wp_update_post(
 					array(
 						'ID'           => $page_id,
@@ -249,7 +252,7 @@ function af_echo_bay_create_starter_pages() {
 
 	if ( $complete ) {
 		update_option( 'af_echo_bay_starter_pages_seeded', 1 );
-		update_option( 'af_echo_bay_starter_content_version', 4 );
+		update_option( 'af_echo_bay_starter_content_version', 5 );
 	}
 }
 
