@@ -15,9 +15,9 @@ You can also clone this repository directly into `wp-content/themes/af-echo-bay/
 ## Theme details
 
 - **Theme:** AF Echo Bay
-- **Version:** 1.3.4
+- **Version:** 1.3.5
 - **Author:** AF Echo Bay Construction Group
 - **Description:** Accessible, responsive WordPress block theme for AF Echo Bay.
 - **Requirements:** WordPress 6.4+ and PHP 7.4+
 
-Version 1.3.4 refreshes Home only when the stored page exactly matches a known untouched starter, including the v1.3.3 starter. It saves a revision first; custom Home content that does not match is preserved. No live-site deployment is triggered by a GitHub merge.
+Version 1.3.5 retains the guarded Home refresh: it updates only a known untouched starter, including the v1.3.3 starter, and saves a revision first; custom Home content that does not match is preserved. The homepage uses a compact split hero, separate project/partner calls to action, responsive mobile navigation, and reduced image repetition. No live-site deployment is triggered by a GitHub merge.
