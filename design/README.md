@@ -4,7 +4,7 @@ This is the design phase for the next website refresh. `af-echo-bay-modern-ui.ht
 
 ## Direction
 
-- **Visual language:** modern industrial/editorial—quiet off-white surfaces, strong charcoal typography, restrained red accents, generous spacing, crisp borders and measured shadows.
+- **Visual language:** modern industrial/editorial—quiet off-white surfaces, oversized charcoal type, restrained red accents, generous spacing, fine dividers, near-square controls, minimal card chrome, and very limited shadows.
 - **Brand tokens:** red `#D71D22`, charcoal `#201F1E`, dark charcoal `#2E2D2C`, warm grey `#5A4F50`, off-white `#FCFCFC`.
 - **Hero:** show the approved AF Echo Bay panoramic artwork uncropped and unaltered; place live HTML text and CTA below it, not over the emblem.
 - **Content:** use the approved first-copy language, semantic headings, concise capability cards and clear calls to action. No text is baked into imagery.
@@ -14,7 +14,7 @@ This is the design phase for the next website refresh. `af-echo-bay-modern-ui.ht
 
 ## Implementation status
 
-The selected direction has been translated into the WordPress theme stylesheet: the shared brand tokens, editorial type hierarchy, uncropped image-led hero, quieter page surfaces, rounded cards and controls, red accent/focus treatments, responsive layouts, and reduced-motion handling are implemented in `assets/css/site.css` (mirrored into `echo-bay-theme/`). Existing Gutenberg page copy, image selections, and semantic markup remain the content source; copy and partner claims have not been rewritten as part of styling.
+The revised direction has been applied across the WordPress theme stylesheet and all seven states in the clickable concept: stronger editorial hierarchy, an asymmetric hero, clear page-title treatment, quieter full-width section surfaces, image-led service cards, lighter partner/capability lists, fine dividers, restrained red accents, reduced shadows, cleaner controls, responsive layouts, and reduced-motion handling. Theme styles live in `assets/css/site.css` and are mirrored into `echo-bay-theme/`. Existing Gutenberg page copy, image selections, and semantic markup remain the content source; copy and partner claims have not been rewritten as part of styling.
 
 The clickable prototype remains a separate design reference; it is not the WordPress theme and its form is non-submitting. The installable theme archive should be reviewed on a WordPress staging site before any live deployment. No Hostinger changes have been made.
 
