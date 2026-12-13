@@ -1,13 +1,26 @@
-# Echo Bay Construction WordPress Theme
+# AF Echo Bay WordPress Theme
 
-This repository root is itself a complete, installable WordPress block theme. Select or upload this folder directly; `style.css` and `theme.json` are at its root. The `echo-bay-theme/` directory contains the same theme source for compatibility with earlier workflows.
+A responsive, accessible WordPress block theme for AF Echo Bay Construction Group, built from the supplied first-copy content and image package.
 
 ## Install
 
-- **Folder-based installer:** select this repository folder; it has a root-level `style.css`.
 - **WordPress dashboard:** upload `echo-bay-construction.zip` from **Appearance → Themes → Add New → Upload Theme**.
-- **Manual install:** copy this folder into `wp-content/themes/` and activate **Echo Bay Construction**.
+- **Manual install:** copy the theme folder into `wp-content/themes/` and activate **AF Echo Bay**.
+- On first activation, the theme creates the Home, About, Services, Industries, Partners, Txaa Ṅitkws, and Contact pages if they do not already exist. It sets Home as the front page only when the site does not already have a selected static front page.
 
-The archive is packaged with a single `echo-bay-construction/` theme directory. Both the folder and archive contain the referenced logo and hero image under `assets/images/`.
+The repository root is also a complete theme folder, with `style.css` and `theme.json` at its root. `echo-bay-theme/` contains the same installable theme source for earlier folder-based workflows.
 
-Review the starter copy and verify contact details, service areas, testimonials, certifications, and project history before publishing.
+## What is included
+
+- The provided AF Echo Bay banner, kept unaltered and displayed without cropping on mobile so the emblem remains visible.
+- Separate, optimized WebP photos for the About, service, industry, and Contact content.
+- WordPress-native page templates with real heading, paragraph, and list blocks.
+- A responsive navigation, skip link, accessible image descriptions, reduced-motion support, and responsive layouts.
+- A footer and Contact page identifying **Gingolx, Nisga’a Nation** and **Nisga’a Territory, British Columbia, Canada**, with `info@afechobay.com` and a Google map centred on Gingolx.
+- Theme-native image shortcode paths, so assets resolve whether the folder is installed from the ZIP or under a different directory name.
+
+## Before publishing
+
+This is the supplied first-copy content and should be reviewed by AF Echo Bay. Confirm the public partner listing—especially any proposed or developing relationships—before launch. Partner names are text only; no unapproved or AI-generated partner logos are included. Verify all capability and relationship claims, and update page copy as the client review proceeds.
+
+No generic or unverified Indigenous cultural imagery has been added. The supplied hero artwork is used as provided; it has not been redrawn or altered. The WordPress core XML sitemap is available when the site is publicly indexable.
