@@ -673,3 +673,15 @@ figure { margin: 0; }
   .eb-hero-actions { align-items: flex-start; flex-direction: column; }
   .eb-hero-actions .eb-button { width: 100%; }
 }
+
+/* Final homepage refinements: keep the headline compact and the approved banner framed, not altered. */
+@media (min-width: 761px) {
+  .eb-hero-title { font-size: clamp(2.65rem, 3.8vw, 3.8rem); }
+}
+.eb-hero-art {
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .12);
+  background: #171615;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, .16);
+}
+.eb-hero-art img { border-radius: 2px; }
