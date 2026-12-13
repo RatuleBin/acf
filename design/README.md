@@ -4,7 +4,9 @@ This is the design phase for the next website refresh. `af-echo-bay-modern-ui.ht
 
 ## Direction
 
-- **Visual language:** modern industrial/editorial—quiet off-white surfaces, oversized charcoal type, restrained red accents, generous spacing, fine dividers, near-square controls, minimal card chrome, and very limited shadows.
+- **Visual language:** modern construction portfolio inspired by the supplied reference—compact navigation, a panoramic image-led masthead, oversized clean typography, white and pale-grey sections, dark editorial breaks, large construction photos, crisp red calls to action, and restrained borders/shadows.
+- **Page rhythm:** image-led industry tiles, a dark split story section, three featured service cards, an editorial approach section, and a clear contact action. Internal pages reuse the same type, image, and spacing system.
+- **Truthfulness:** the reference uses stats, articles, and customer reviews, but none were added because no approved figures, published articles, or testimonials were supplied. Use first-copy content and verified company details only.
 - **Brand tokens:** red `#D71D22`, charcoal `#201F1E`, dark charcoal `#2E2D2C`, warm grey `#5A4F50`, off-white `#FCFCFC`.
 - **Hero:** show the approved AF Echo Bay panoramic artwork uncropped and unaltered; place live HTML text and CTA below it, not over the emblem.
 - **Content:** use the approved first-copy language, semantic headings, concise capability cards and clear calls to action. No text is baked into imagery.
