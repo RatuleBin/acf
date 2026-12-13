@@ -6,7 +6,8 @@ A responsive, accessible WordPress block theme for AF Echo Bay Construction Grou
 
 - **WordPress dashboard:** upload `echo-bay-construction.zip` from **Appearance → Themes → Add New → Upload Theme**.
 - **Manual install:** copy the theme folder into `wp-content/themes/` and activate **AF Echo Bay**.
-- On first activation—or the next administrator dashboard visit after a theme update—the theme creates the Home, About, Services, Industries, Partners, Txaa Ṅitkws, and Contact pages if they do not already exist. It imports the supplied Gutenberg blocks into blank starter pages so content is stored in WordPress, not only in theme templates. It preserves non-empty page content and sets Home as the front page only when the site does not already have a selected static front page.
+- On first activation—or the next administrator dashboard visit after a theme update—the theme creates the Home, About, Services, Industries, Partners, Txaa Ṅitkws, and Contact pages if they do not already exist. It imports the supplied Gutenberg blocks into blank starter pages so content is stored in WordPress, not only in theme templates. It preserves existing page content and media, appends partner copy to image-only Partners pages, normalizes the legacy Txaa Ṅitkws slug, and sets Home as the front page only when the site does not already have a selected static front page.
+- The Contact starter page can render the existing WPForms form (`[wpforms id="13"]`) when WPForms is installed and that form is present.
 
 The repository root is also a complete theme folder, with `style.css` and `theme.json` at its root. `echo-bay-theme/` contains the same installable theme source for earlier folder-based workflows.
 
@@ -22,6 +23,10 @@ Merging changes to GitHub does **not** deploy them to Hostinger automatically; t
 - A responsive navigation, skip link, accessible image descriptions, reduced-motion support, and responsive layouts.
 - A footer and Contact page identifying **Gingolx, Nisga’a Nation** and **Nisga’a Territory, British Columbia, Canada**, with `info@afechobay.com` and a Google map centred on Gingolx.
 - Theme-native image shortcode paths, so assets resolve whether the folder is installed from the ZIP or under a different directory name.
+
+## Live-site content inventory
+
+`docs/live-website-content-inventory.md` records the publicly visible page copy, active/legacy URLs, and original media references reviewed from the Hostinger preview. The site inventory is included for preservation; WordPress demo pages and unverified generic partner marks are not republished as business content.
 
 ## Before publishing
 

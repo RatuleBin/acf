@@ -1,12 +1,13 @@
 AF ECHO BAY — INSTALLABLE WORDPRESS BLOCK THEME
-Version 1.1.2
+Version 1.1.3
 
 INSTALL
 1. In WordPress, go to Appearance > Themes > Add New Theme > Upload Theme.
 2. Upload echo-bay-construction.zip, install it, and activate AF Echo Bay.
-3. On first activation—or the next administrator dashboard visit after a theme update—the theme creates the Home, About, Services, Industries, Partners, Txaa Ṅitkws, and Contact pages if they do not already exist. It imports the supplied Gutenberg block content into blank starter pages and preserves non-empty page content.
-4. Home is selected as the front page only if a static front page has not already been configured.
-5. Review the pages, navigation, footer location, map, and contact email before publishing. If old Site Editor templates still display, reset those template overrides to the theme defaults.
+3. On first activation—or the next administrator dashboard visit after a theme update—the theme creates the Home, About, Services, Industries, Partners, Txaa Ṅitkws, and Contact pages if they do not already exist. It imports Gutenberg content into blank pages, preserves existing page content and media, and appends readable partner text to image-only Partners pages.
+4. Existing `/txaanitkws/` pages are normalized to `/txaa-nitkws/`; WordPress keeps its old-slug redirect where available. Home is selected as the front page only if a static front page has not already been configured.
+5. Contact includes the current WPForms form shortcode, which requires WPForms and the matching form to be present.
+6. Review the pages, navigation, footer location, map, and contact email before publishing. If old Site Editor templates still display duplicate headings or raw shortcodes, activate this theme and reset those template overrides to the theme defaults.
 
 UPDATING A LIVE SITE
 Merging to GitHub does not deploy to Hostinger automatically. Upload the latest echo-bay-construction.zip through Appearance > Themes > Add New > Upload Theme, replace the installed AF Echo Bay theme when prompted, and activate it. Then visit the WordPress Dashboard once as an administrator; the theme checks for missing starter pages there. If URLs still fail, save Settings > Permalinks.
