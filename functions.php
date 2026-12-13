@@ -84,8 +84,12 @@ function af_echo_bay_image_shortcode( $attributes ) {
 }
 add_shortcode( 'echo_bay_image', 'af_echo_bay_image_shortcode' );
 
-/** Seed the supplied page set on first activation, without overwriting existing pages. */
+/** Seed missing supplied pages once, without overwriting pages or front-page settings. */
 function af_echo_bay_create_starter_pages() {
+	if ( get_option( 'af_echo_bay_starter_pages_seeded' ) ) {
+		return;
+	}
+
 	$pages = array(
 		'home'        => 'Home',
 		'about'       => 'About',
@@ -96,6 +100,7 @@ function af_echo_bay_create_starter_pages() {
 		'contact'     => 'Contact',
 	);
 	$home_id = 0;
+	$complete = true;
 	foreach ( $pages as $slug => $title ) {
 		$page = get_page_by_path( $slug, OBJECT, 'page' );
 		if ( $page ) {
@@ -104,6 +109,7 @@ function af_echo_bay_create_starter_pages() {
 			}
 			continue;
 		}
+
 		$page_id = wp_insert_post(
 			array(
 				'post_type'    => 'page',
@@ -111,9 +117,14 @@ function af_echo_bay_create_starter_pages() {
 				'post_title'   => $title,
 				'post_name'    => $slug,
 				'post_content' => '',
-			)
+			),
+			true
 		);
-		if ( ! is_wp_error( $page_id ) && 'home' === $slug ) {
+		if ( is_wp_error( $page_id ) || ! $page_id ) {
+			$complete = false;
+			continue;
+		}
+		if ( 'home' === $slug ) {
 			$home_id = (int) $page_id;
 		}
 	}
@@ -122,5 +133,20 @@ function af_echo_bay_create_starter_pages() {
 		update_option( 'show_on_front', 'page' );
 		update_option( 'page_on_front', $home_id );
 	}
+
+	if ( $complete ) {
+		update_option( 'af_echo_bay_starter_pages_seeded', 1 );
+	}
+}
+
+/**
+ * Theme updates do not fire after_switch_theme. Check for missing starter pages on
+ * an administrator dashboard visit as well, then stop after successful setup.
+ */
+function af_echo_bay_maybe_create_starter_pages() {
+	if ( current_user_can( 'manage_options' ) ) {
+		af_echo_bay_create_starter_pages();
+	}
 }
 add_action( 'after_switch_theme', 'af_echo_bay_create_starter_pages' );
+add_action( 'admin_init', 'af_echo_bay_maybe_create_starter_pages' );

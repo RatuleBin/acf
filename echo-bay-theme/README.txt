@@ -1,11 +1,14 @@
 AF ECHO BAY — INSTALLABLE WORDPRESS BLOCK THEME
-Version 1.1.0
+Version 1.1.1
 
 INSTALL
 1. In WordPress, go to Appearance > Themes > Add New Theme > Upload Theme.
 2. Upload echo-bay-construction.zip, install it, and activate AF Echo Bay.
-3. On first activation, the theme creates the Home, About, Services, Industries, Partners, Txaa Ṅitkws, and Contact pages if they do not already exist. Home is selected as the front page only when a static front page has not already been configured.
+3. On first activation—or the next administrator dashboard visit after a theme update—the theme creates the Home, About, Services, Industries, Partners, Txaa Ṅitkws, and Contact pages if they do not already exist. Home is selected as the front page only when a static front page has not already been configured.
 4. Review the pages, navigation, footer location, map, and contact email before publishing.
+
+UPDATING A LIVE SITE
+Merging to GitHub does not deploy to Hostinger automatically. Upload the latest echo-bay-construction.zip through Appearance > Themes > Add New > Upload Theme, replace the installed AF Echo Bay theme when prompted, and activate it. Then visit the WordPress Dashboard once as an administrator; the theme checks for missing starter pages there. If URLs still fail, save Settings > Permalinks.
 
 THEME CONTENT
 - Supplied AF Echo Bay hero artwork, preserved unchanged and displayed without cropping on mobile.
