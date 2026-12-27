@@ -1,336 +1,393 @@
 <?php
 /**
- * AF Echo Bay theme setup and theme-native image helper.
+ * AF Echo Bay theme functions.
  *
  * @package AF_Echo_Bay
  */
+
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-function af_echo_bay_theme_setup() {
+define( 'AFEB_VERSION', '2.0.0' );
+
+/**
+ * Theme setup.
+ */
+function af_echo_bay_setup() {
 	load_theme_textdomain( 'af-echo-bay', get_template_directory() . '/languages' );
+
 	add_theme_support( 'title-tag' );
 	add_theme_support( 'post-thumbnails' );
-	add_theme_support( 'custom-logo', array( 'height' => 240, 'width' => 360, 'flex-height' => true, 'flex-width' => true ) );
+	add_theme_support( 'automatic-feed-links' );
 	add_theme_support( 'responsive-embeds' );
+	add_theme_support( 'align-wide' );
 	add_theme_support( 'editor-styles' );
 	add_editor_style( array( 'style.css', 'assets/css/site.css' ) );
-	register_nav_menus( array( 'primary' => __( 'Primary navigation', 'af-echo-bay' ), 'footer' => __( 'Footer navigation', 'af-echo-bay' ) ) );
-}
-add_action( 'after_setup_theme', 'af_echo_bay_theme_setup' );
-
-function af_echo_bay_theme_assets() {
-	$theme = wp_get_theme();
-	wp_enqueue_style( 'af-echo-bay', get_stylesheet_uri(), array(), $theme->get( 'Version' ) );
-	wp_enqueue_style( 'af-echo-bay-site', get_theme_file_uri( '/assets/css/site.css' ), array( 'af-echo-bay' ), $theme->get( 'Version' ) );
-	wp_enqueue_script( 'af-echo-bay-navigation', get_theme_file_uri( '/assets/js/navigation.js' ), array(), $theme->get( 'Version' ), true );
-}
-add_action( 'wp_enqueue_scripts', 'af_echo_bay_theme_assets' );
-
-/** Render an image from this theme, keeping paths independent of the install folder name. */
-function af_echo_bay_image_shortcode( $attributes ) {
-	$attributes = shortcode_atts(
+	add_theme_support(
+		'custom-logo',
 		array(
-			'file'    => '',
-			'alt'     => '',
-			'class'   => '',
-			'loading' => 'lazy',
-		),
-		$attributes,
-		'echo_bay_image'
+			'height'      => 240,
+			'width'       => 360,
+			'flex-height' => true,
+			'flex-width'  => true,
+		)
 	);
 
-	$allowed_images = array(
-		'af-echo-bay-hero.png',
-		'about-northwest-bc.webp',
-		'crane-heavy-lift.webp',
-		'water-management-dewatering.webp',
-		'electrical-instrumentation.webp',
-		'millwright-mechanical.webp',
-		'heavy-civil-quarry.webp',
-		'structural-steel-rebar.webp',
-		'pipeline-transmission.webp',
-		'environmental-water-treatment.webp',
-		'contact-northwest-bc.webp',
+	register_nav_menus(
+		array(
+			'primary' => __( 'Primary navigation', 'af-echo-bay' ),
+			'footer'  => __( 'Footer navigation', 'af-echo-bay' ),
+		)
 	);
-	$file = sanitize_file_name( wp_basename( $attributes['file'] ) );
-	if ( ! in_array( $file, $allowed_images, true ) ) {
-		return '';
-	}
-
-	$path = get_theme_file_path( '/assets/images/' . $file );
-	if ( ! is_file( $path ) ) {
-		return '';
-	}
-	$image = getimagesize( $path );
-	if ( ! $image ) {
-		return '';
-	}
-
-	$loading  = 'eager' === $attributes['loading'] ? 'eager' : 'lazy';
-	$class    = sanitize_html_class( $attributes['class'] );
-	$priority = 'eager' === $loading ? ' fetchpriority="high"' : '';
-	$img      = sprintf(
-		'<img src="%1$s" alt="%2$s" width="%3$d" height="%4$d" loading="%5$s" decoding="async"%6$s>',
-		esc_url( get_theme_file_uri( '/assets/images/' . $file ) ),
-		esc_attr( $attributes['alt'] ),
-		absint( $image[0] ),
-		absint( $image[1] ),
-		esc_attr( $loading ),
-		$priority
-	);
-
-	// Serve the lossless WebP banner where supported, retaining the approved PNG fallback.
-	if ( 'png' === strtolower( pathinfo( $file, PATHINFO_EXTENSION ) ) ) {
-		$webp_file = pathinfo( $file, PATHINFO_FILENAME ) . '.webp';
-		$webp_path = get_theme_file_path( '/assets/images/' . $webp_file );
-		if ( is_file( $webp_path ) ) {
-			$img = sprintf(
-				'<picture><source srcset="%1$s" type="image/webp">%2$s</picture>',
-				esc_url( get_theme_file_uri( '/assets/images/' . $webp_file ) ),
-				$img
-			);
-		}
-	}
-
-	return sprintf( '<figure class="eb-media %1$s">%2$s</figure>', esc_attr( $class ), $img );
 }
-add_shortcode( 'echo_bay_image', 'af_echo_bay_image_shortcode' );
+add_action( 'after_setup_theme', 'af_echo_bay_setup' );
 
-/** Treat empty Gutenberg wrappers as blank while preserving authored text and media. */
-function af_echo_bay_page_content_is_blank( $content ) {
-	$content_without_block_comments = preg_replace( '/<!--.*?-->/s', '', (string) $content );
-	$has_media = preg_match( '/<(img|video|audio|iframe|svg|figure)\b/i', $content );
-	$has_shortcode = preg_match( '/\[(gallery|video|audio|embed|echo_bay_image)\b/i', $content );
-	$plain_text = trim( wp_strip_all_tags( $content_without_block_comments ) );
+/**
+ * Enqueue styles and scripts.
+ */
+function af_echo_bay_assets() {
+	$theme = wp_get_theme();
+	$ver   = $theme->get( 'Version' );
 
-	return '' === $plain_text && ! $has_media && ! $has_shortcode;
-}
-
-/** Detect media-only starter pages so text can be added without discarding existing media. */
-function af_echo_bay_page_content_is_media_only( $content ) {
-	$content_without_block_comments = preg_replace( '/<!--.*?-->/s', '', (string) $content );
-	$has_media = preg_match( '/<(img|video|audio|iframe|svg|figure)\b/i', $content );
-	$has_media = $has_media || preg_match( '/<!--\s*wp:(image|gallery|cover|media-text|depicter)\b/i', $content );
-	$has_media = $has_media || preg_match( '/\[(gallery|depicter|smartslider3)\b/i', $content );
-	$has_media = $has_media || preg_match( '/(?:background(?:-image)?\s*:|url\s*\()/i', $content );
-	$plain_text = trim( wp_strip_all_tags( $content_without_block_comments ) );
-
-	return '' === $plain_text && (bool) $has_media;
-}
-
-/** Read the bundled WordPress block content for one of the approved starter page slugs. */
-function af_echo_bay_get_starter_page_content( $slug ) {
-	$allowed_slugs = array( 'home', 'about', 'services', 'industries', 'partners', 'txaa-nitkws', 'contact' );
-	if ( ! in_array( $slug, $allowed_slugs, true ) ) {
-		return '';
-	}
-
-	$path = get_theme_file_path( '/starter-content/' . $slug . '.html' );
-	if ( ! is_readable( $path ) ) {
-		return '';
-	}
-
-	$content = file_get_contents( $path );
-	return is_string( $content ) ? trim( $content ) : '';
-}
-
-/** Identify an untouched legacy Home page even if WordPress normalized its block markup. */
-function af_echo_bay_is_legacy_home_content( $content, $legacy_hashes ) {
-	if ( in_array( hash( 'sha256', trim( $content ) ), $legacy_hashes, true ) ) {
-		return true;
-	}
-
-	$charset    = get_bloginfo( 'charset' );
-	$plain_text = html_entity_decode(
-		wp_strip_all_tags( $content ),
-		ENT_QUOTES | ENT_HTML5,
-		$charset ? $charset : 'UTF-8'
-	);
-	$plain_text = preg_replace( '/\\s+/u', ' ', $plain_text );
-	if ( ! is_string( $plain_text ) ) {
-		return false;
-	}
-
-	// Require the full distinct legacy Home content signature, not a single phrase.
-	$required_markers = array(
-		'Building Capacity. Creating Opportunity. Delivering Projects.',
-		'Local Relationships. Proven Industry Capability.',
-		'Our Business Services Include:',
-		'Heavy Civil & Infrastructure',
-		'Electrical & Instrumentation',
-		'Water Management & Dewatering',
-		'Crane, Rigging & Heavy Lift',
-		'Millwright, Welding & Mechanical Services',
-		'Reinforcing Steel & Concrete Support',
-		'Industrial Coatings, Fireproofing & Insulation',
-		'Environmental, Remediation & Waste Management',
-		'Pipeline & Transmission Infrastructure',
-		'Quarry, Aggregate, Roads & Rail',
-		'Equipment, Logistics & Site Services',
-		'Workforce & Industrial Support',
-		'Industries We Support',
-		'Meaningful Indigenous Participation',
-		'Have a project in mind?',
+	// Google Fonts — Archivo (display) and Inter (sans).
+	wp_enqueue_style(
+		'af-echo-bay-fonts',
+		'https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap',
+		array(),
+		$ver
 	);
 
-	foreach ( $required_markers as $marker ) {
-		if ( false === strpos( $plain_text, $marker ) ) {
-			return false;
-		}
-	}
+	wp_enqueue_style( 'af-echo-bay', get_stylesheet_uri(), array( 'af-echo-bay-fonts' ), $ver );
+	wp_enqueue_style( 'af-echo-bay-site', get_theme_file_uri( '/assets/css/site.css' ), array( 'af-echo-bay' ), $ver );
 
-	return true;
+	wp_enqueue_script( 'af-echo-bay-js', get_theme_file_uri( '/assets/js/theme.js' ), array(), $ver, true );
+
+	if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
+		wp_enqueue_script( 'comment-reply' );
+	}
 }
+add_action( 'wp_enqueue_scripts', 'af_echo_bay_assets' );
 
-/** Seed missing pages and apply guarded starter-content upgrades. */
-function af_echo_bay_create_starter_pages() {
-	if ( 7 <= (int) get_option( 'af_echo_bay_starter_content_version', 0 ) ) {
-		return;
+/**
+ * Body classes.
+ *
+ * @param array $classes Existing classes.
+ * @return array
+ */
+function af_echo_bay_body_classes( $classes ) {
+	$classes[] = 'afeb-theme';
+	if ( is_front_page() ) {
+		$classes[] = 'is-home';
+	}
+	return $classes;
+}
+add_filter( 'body_class', 'af_echo_bay_body_classes' );
+
+/**
+ * Resolve a site route to a WordPress page permalink.
+ *
+ * Routes map to page slugs; the home route resolves to the site front page.
+ *
+ * @param string $route Route path, e.g. '/about' or '/'.
+ * @return string Permalink (or '#' if no matching page exists).
+ */
+function af_echo_bay_route_link( $route ) {
+	if ( '/' === $route ) {
+		return home_url( '/' );
 	}
 
-	// These fingerprints cover untouched starter content shipped in previous releases.
-	$legacy_home_content_hashes = array(
-		'7770ebc24ef6a23ab5af6728e2d9aa5b0092aeda4f8c0670d5f2b26908059133', // v1.1.2.
-		'e6fb23914ad3e96c9753a1063e9cae941ad58e63aff80418725fd041ee34493d', // v1.2.
-		'4ab26cd94ee4d4c5206e6eb477ff060961ef0c6f85f3dfc02bf48b49dd9f481d', // v1.3.1.
-		'cc59ee5409f825534544fcabc4683e827cc995084c6f0ea4d4ccc84fe9bd7538', // v1.3.3.
-	);
+	$slug = ltrim( $route, '/' );
+	$page = get_page_by_path( $slug );
 
-	$pages = array(
-		'home'        => 'Home',
-		'about'       => 'About',
-		'services'    => 'Services',
-		'industries'  => 'Industries',
-		'partners'    => 'Partners',
-		'txaa-nitkws' => 'Txaa Ṅitkws',
-		'contact'     => 'Contact',
-	);
-	$home_id = 0;
-	$complete = true;
-
-	foreach ( $pages as $slug => $title ) {
-		$content = af_echo_bay_get_starter_page_content( $slug );
-		if ( '' === $content ) {
-			$complete = false;
-			continue;
-		}
-
-		$page = get_page_by_path( $slug, OBJECT, 'page' );
-		if ( ! $page && 'txaa-nitkws' === $slug ) {
-			// Normalize the existing public slug while WordPress retains its old-slug redirect.
-			$legacy_page = get_page_by_path( 'txaanitkws', OBJECT, 'page' );
-			if ( $legacy_page ) {
-				$rename_result = wp_update_post(
-					array(
-						'ID'        => (int) $legacy_page->ID,
-						'post_name' => $slug,
-					),
-					true
-				);
-				if ( is_wp_error( $rename_result ) || ! $rename_result ) {
-					$complete = false;
-					continue;
-				}
-				$page = get_post( (int) $legacy_page->ID );
-			}
-		}
-		if ( $page ) {
-			$page_id = (int) $page->ID;
-			if ( 'home' === $slug ) {
-				$home_id = $page_id;
-			}
-
-			// Only restore pages that are blank; never replace existing editor content.
-			if ( af_echo_bay_page_content_is_blank( $page->post_content ) ) {
-				$result = wp_update_post(
-					array(
-						'ID'           => $page_id,
-						'post_content' => $content,
-					),
-					true
-				);
-				if ( is_wp_error( $result ) || ! $result ) {
-					$complete = false;
-				}
-			} elseif (
-				'home' === $slug
-				&& af_echo_bay_is_legacy_home_content( $page->post_content, $legacy_home_content_hashes )
-			) {
-				// Save a revision before replacing recognized legacy Home starter content.
-				if ( function_exists( 'wp_save_post_revision' ) ) {
-					wp_save_post_revision( $page_id );
-				}
-				$result = wp_update_post(
-					array(
-						'ID'           => $page_id,
-						'post_content' => $content,
-					),
-					true
-				);
-				if ( is_wp_error( $result ) || ! $result ) {
-					$complete = false;
-				}
-			} elseif (
-				'partners' === $slug
-				&& af_echo_bay_page_content_is_media_only( $page->post_content )
-				&& false === strpos( $page->post_content, 'af-echo-bay-partner-details-v1' )
-			) {
-				// Keep the existing logo/media block and add readable, editable partner copy after it.
-				$combined_content = rtrim( $page->post_content ) . "\n<!-- af-echo-bay-partner-details-v1 -->\n" . $content;
-				$result = wp_update_post(
-					array(
-						'ID'           => $page_id,
-						'post_content' => $combined_content,
-					),
-					true
-				);
-				if ( is_wp_error( $result ) || ! $result ) {
-					$complete = false;
-				}
-			}
-			continue;
-		}
-
-		$page_id = wp_insert_post(
-			array(
-				'post_type'    => 'page',
-				'post_status'  => 'publish',
-				'post_title'   => $title,
-				'post_name'    => $slug,
-				'post_content' => $content,
-			),
-			true
-		);
-		if ( is_wp_error( $page_id ) || ! $page_id ) {
-			$complete = false;
-			continue;
-		}
-		if ( 'home' === $slug ) {
-			$home_id = (int) $page_id;
-		}
+	if ( $page ) {
+		return get_permalink( $page );
 	}
 
-	if ( $home_id && 'posts' === get_option( 'show_on_front' ) && ! get_option( 'page_on_front' ) ) {
-		update_option( 'show_on_front', 'page' );
-		update_option( 'page_on_front', $home_id );
-	}
-
-	if ( $complete ) {
-		update_option( 'af_echo_bay_starter_pages_seeded', 1 );
-		update_option( 'af_echo_bay_starter_content_version', 7 );
-	}
+	return '#';
 }
 
 /**
- * Theme updates do not fire after_switch_theme. Run guarded migrations for an
- * authenticated administrator on the dashboard or front end, then stop after setup.
+ * Get the AF Echo Bay content array (cached).
+ *
+ * @return array
  */
-function af_echo_bay_maybe_create_starter_pages() {
-	if ( current_user_can( 'manage_options' ) ) {
-		af_echo_bay_create_starter_pages();
+function af_echo_bay_content() {
+	static $content = null;
+	if ( null === $content ) {
+		$content = require get_template_directory() . '/includes/content.php';
 	}
+	return $content;
 }
-add_action( 'after_switch_theme', 'af_echo_bay_create_starter_pages' );
-add_action( 'init', 'af_echo_bay_maybe_create_starter_pages', 20 );
+
+/**
+ * Render the primary navigation.
+ *
+ * @param string $current_slug Current page slug for active state.
+ */
+function af_echo_bay_render_nav( $current_slug = '' ) {
+	$content = af_echo_bay_content();
+	echo '<nav class="site-nav" aria-label="' . esc_attr__( 'Main navigation', 'af-echo-bay' ) . '">';
+	foreach ( $content['nav'] as $item ) {
+		$href    = af_echo_bay_route_link( $item['path'] );
+		$slug    = ltrim( $item['path'], '/' );
+		$active  = ( '' === $current_slug && '/' === $item['path'] ) || ( '' !== $current_slug && $slug === $current_slug );
+		$aria    = $active ? ' aria-current="page"' : '';
+		echo '<a class="site-nav__link" href="' . esc_url( $href ) . '"' . wp_kses_post( $aria ) . '>' . esc_html( $item['label'] ) . '</a>';
+	}
+	echo '</nav>';
+}
+
+/**
+ * Render a shared closing call-to-action band.
+ *
+ * @param array $cta CTA array with eyebrow, title, text, action.
+ */
+function af_echo_bay_cta_band( $cta ) {
+	$content = af_echo_bay_content();
+	$href    = af_echo_bay_route_link( '/contact' );
+	?>
+	<section class="cta-band section">
+		<div class="grid-lines-light" aria-hidden="true" style="position:absolute;inset:0;opacity:0.6;pointer-events:none;"></div>
+		<div class="glow" aria-hidden="true" style="right:-6rem;top:50%;height:26rem;width:26rem;-webkit-transform:translateY(-50%);transform:translateY(-50%);background:rgba(218,34,39,0.2);"></div>
+		<div class="shell cta-band__inner">
+			<div class="cta-band__main">
+				<?php if ( ! empty( $cta['eyebrow'] ) ) : ?>
+					<p class="reveal eyebrow text-copper"><?php echo esc_html( $cta['eyebrow'] ); ?></p>
+				<?php endif; ?>
+				<div class="reveal">
+					<h2 class="cta-band__title"><?php echo esc_html( $cta['title'] ); ?></h2>
+				</div>
+				<div class="reveal">
+					<p class="cta-band__text"><?php echo esc_html( $cta['text'] ); ?></p>
+				</div>
+			</div>
+			<div class="cta-band__action reveal">
+				<a class="btn btn-primary group" href="<?php echo esc_url( $href ); ?>">
+					<?php echo esc_html( $cta['action'] ); ?>
+					<svg class="btn-arrow" viewBox="0 0 20 10" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square" style="height:9px;width:18px;"><path d="M0 5h18M13.6 1 18 5l-4.4 4" /></svg>
+				</a>
+			</div>
+		</div>
+	</section>
+	<?php
+}
+
+/**
+ * Render the schematic region map.
+ */
+function af_echo_bay_region_map() {
+	$content = af_echo_bay_content();
+	$map     = $content['regionMap'];
+
+	$view_w = 640;
+	$view_h = 556;
+	$pad_x  = 62;
+	$pad_y  = 54;
+	$lon_min = -131.35;
+	$lon_max = -127.55;
+	$lat_min = 53.85;
+	$lat_max = 55.75;
+
+	$project = function ( $lon, $lat ) use ( $pad_x, $pad_y, $lon_min, $lon_max, $lat_min, $lat_max, $view_w, $view_h ) {
+		return array(
+			'x' => $pad_x + ( ( $lon - $lon_min ) / ( $lon_max - $lon_min ) ) * ( $view_w - $pad_x * 2 ),
+			'y' => $pad_y + ( ( $lat_max - $lat ) / ( $lat_max - $lat_min ) ) * ( $view_h - $pad_y * 2 ),
+		);
+	};
+
+	$hub       = $project( $map['hub']['lon'], $map['hub']['lat'] );
+	$centres   = array();
+	foreach ( $map['centres'] as $centre ) {
+		$centres[] = array_merge( $centre, $project( $centre['lon'], $centre['lat'] ) );
+	}
+
+	$label_side = array(
+		'Terrace'       => 'right',
+		'Kitimat'       => 'right',
+		'Prince Rupert' => 'left',
+	);
+
+	$lat_lines = array( 54, 54.5, 55, 55.5 );
+	$lon_lines = array( -131, -130, -129, -128 );
+	?>
+	<figure class="region-map">
+		<div class="glow" aria-hidden="true" style="left:-7rem;top:-6rem;height:20rem;width:20rem;background:rgba(218,34,39,0.2);"></div>
+		<div class="region-map__inner">
+			<svg viewBox="0 0 <?php echo esc_attr( $view_w ); ?> <?php echo esc_attr( $view_h ); ?>" role="img" aria-label="<?php esc_attr_e( 'Schematic map showing Gingolx, Nisga’a Nation in relation to Terrace, Kitimat and Prince Rupert in Northwest British Columbia', 'af-echo-bay' ); ?>">
+				<defs>
+					<radialGradient id="afeb-hub-glow" cx="50%" cy="50%" r="50%">
+						<stop offset="0%" stop-color="#D71D22" stop-opacity="0.34" />
+						<stop offset="55%" stop-color="#D71D22" stop-opacity="0.1" />
+						<stop offset="100%" stop-color="#D71D22" stop-opacity="0" />
+					</radialGradient>
+					<linearGradient id="afeb-map-bg" x1="0" y1="0" x2="1" y2="1">
+						<stop offset="0%" stop-color="#191716" />
+						<stop offset="100%" stop-color="#0E0D0C" />
+					</linearGradient>
+				</defs>
+				<rect width="<?php echo esc_attr( $view_w ); ?>" height="<?php echo esc_attr( $view_h ); ?>" fill="url(#afeb-map-bg)" />
+
+				<g aria-hidden="true">
+					<?php foreach ( $lat_lines as $lat ) : $ly = $project( $lon_min, $lat )['y']; ?>
+						<line x1="<?php echo esc_attr( $pad_x - 14 ); ?>" x2="<?php echo esc_attr( $view_w - $pad_x + 14 ); ?>" y1="<?php echo esc_attr( $ly ); ?>" y2="<?php echo esc_attr( $ly ); ?>" stroke="#EFECE6" stroke-opacity="0.08" stroke-width="1" />
+						<text x="<?php echo esc_attr( $pad_x - 8 ); ?>" y="<?php echo esc_attr( $ly - 7 ); ?>" text-anchor="end" fill="#EFECE6" fill-opacity="0.3" style="font-size:10px;font-weight:500;letter-spacing:0.08em;"><?php echo esc_html( ( $lat % 1 === 0 ? $lat . '.0°N' : $lat . '°N' ) ); ?></text>
+					<?php endforeach; ?>
+					<?php foreach ( $lon_lines as $lon ) : $lx = $project( $lon, $lat_min )['x']; ?>
+						<line x1="<?php echo esc_attr( $lx ); ?>" x2="<?php echo esc_attr( $lx ); ?>" y1="<?php echo esc_attr( $pad_y - 14 ); ?>" y2="<?php echo esc_attr( $view_h - $pad_y + 14 ); ?>" stroke="#EFECE6" stroke-opacity="0.08" stroke-width="1" />
+						<text x="<?php echo esc_attr( $lx ); ?>" y="<?php echo esc_attr( $view_h - $pad_y + 28 ); ?>" text-anchor="middle" fill="#EFECE6" fill-opacity="0.3" style="font-size:10px;font-weight:500;letter-spacing:0.08em;"><?php echo esc_html( abs( $lon ) . '°W' ); ?></text>
+					<?php endforeach; ?>
+				</g>
+
+				<g aria-hidden="true" transform="translate(<?php echo esc_attr( $view_w - $pad_x - 6 ); ?> <?php echo esc_attr( $pad_y - 6 ); ?>)">
+					<line x1="0" y1="0" x2="0" y2="38" stroke="#EFECE6" stroke-opacity="0.3" stroke-width="1" />
+					<path d="M0 0 L-4.5 10 H4.5 Z" fill="#EFECE6" fill-opacity="0.55" />
+					<text x="0" y="-9" text-anchor="middle" fill="#EFECE6" fill-opacity="0.5" style="font-size:11px;font-weight:600;letter-spacing:0.12em;">N</text>
+				</g>
+
+				<circle cx="<?php echo esc_attr( $hub['x'] ); ?>" cy="<?php echo esc_attr( $hub['y'] ); ?>" r="104" fill="url(#afeb-hub-glow)" />
+				<circle cx="<?php echo esc_attr( $hub['x'] ); ?>" cy="<?php echo esc_attr( $hub['y'] ); ?>" r="56" fill="none" stroke="#D71D22" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="3 7" />
+				<circle cx="<?php echo esc_attr( $hub['x'] ); ?>" cy="<?php echo esc_attr( $hub['y'] ); ?>" r="32" fill="none" stroke="#D71D22" stroke-opacity="0.45" stroke-width="1" />
+				<circle cx="<?php echo esc_attr( $hub['x'] ); ?>" cy="<?php echo esc_attr( $hub['y'] ); ?>" r="15" fill="none" stroke="#F04A3A" stroke-opacity="0.7" stroke-width="1" class="map-ping" style="transform-box:fill-box;transform-origin:center;" />
+
+				<g aria-hidden="true">
+					<?php foreach ( $centres as $i => $centre ) :
+						$dx = $centre['x'] - $hub['x'];
+						$dy = $centre['y'] - $hub['y'];
+						$len = hypot( $dx, $dy ) ?: 1;
+						$bend = ( $i % 2 === 0 ? 1 : -1 ) * 30;
+						$cx = ( $hub['x'] + $centre['x'] ) / 2 + ( -$dy / $len ) * $bend;
+						$cy = ( $hub['y'] + $centre['y'] ) / 2 + ( $dx / $len ) * $bend; ?>
+						<path d="M<?php echo esc_attr( $hub['x'] ); ?> <?php echo esc_attr( $hub['y'] ); ?> Q<?php echo esc_attr( round( $cx, 1 ) ); ?> <?php echo esc_attr( round( $cy, 1 ) ); ?> <?php echo esc_attr( round( $centre['x'], 1 ) ); ?> <?php echo esc_attr( round( $centre['y'], 1 ) ); ?>" fill="none" stroke="#EFECE6" stroke-opacity="0.24" stroke-width="1.2" stroke-dasharray="2 7" stroke-linecap="round" />
+					<?php endforeach; ?>
+				</g>
+
+				<?php foreach ( $centres as $centre ) :
+					$right = isset( $label_side[ $centre['name'] ] ) && 'left' !== $label_side[ $centre['name'] ]; ?>
+					<g>
+						<circle cx="<?php echo esc_attr( $centre['x'] ); ?>" cy="<?php echo esc_attr( $centre['y'] ); ?>" r="9" fill="#12100F" stroke="#EFECE6" stroke-opacity="0.3" />
+						<circle cx="<?php echo esc_attr( $centre['x'] ); ?>" cy="<?php echo esc_attr( $centre['y'] ); ?>" r="4" fill="#EFECE6" fill-opacity="0.92" />
+						<text x="<?php echo esc_attr( $centre['x'] + ( $right ? 16 : -16 ) ); ?>" y="<?php echo esc_attr( $centre['y'] + 5 ); ?>" text-anchor="<?php echo esc_attr( $right ? 'start' : 'end' ); ?>" fill="#EFECE6" fill-opacity="0.8" style="font-size:15px;font-weight:600;"><?php echo esc_html( $centre['name'] ); ?></text>
+					</g>
+				<?php endforeach; ?>
+
+				<g>
+					<rect x="<?php echo esc_attr( $hub['x'] - 6 ); ?>" y="<?php echo esc_attr( $hub['y'] - 6 ); ?>" width="12" height="12" transform="rotate(45 <?php echo esc_attr( $hub['x'] ); ?> <?php echo esc_attr( $hub['y'] ); ?>)" fill="#D71D22" stroke="#FCFCFC" stroke-width="1.6" />
+					<text x="<?php echo esc_attr( $hub['x'] + 26 ); ?>" y="<?php echo esc_attr( $hub['y'] - 16 ); ?>" fill="#EFECE6" style="font-size:19px;font-weight:700;">Gingolx,</text>
+					<text x="<?php echo esc_attr( $hub['x'] + 26 ); ?>" y="<?php echo esc_attr( $hub['y'] + 4 ); ?>" fill="#EFECE6" style="font-size:19px;font-weight:700;">Nisga’a Nation</text>
+				</g>
+			</svg>
+		</div>
+		<figcaption class="region-map__cap">
+			<div class="region-map__legend">
+				<span class="region-map__legend-item hub"><span class="dot"></span><?php echo esc_html( $map['legend'][0]['label'] ); ?></span>
+				<span class="region-map__legend-item centre"><span class="dot"></span><?php echo esc_html( $map['legend'][1]['label'] ); ?></span>
+			</div>
+			<span class="region-map__note"><?php echo esc_html( $map['note'] ); ?></span>
+		</figcaption>
+	</figure>
+	<?php
+}
+
+/**
+ * Render an interior page hero with a background image.
+ *
+ * @param array $opts {
+ *     Keys: eyebrow, kicker, title, lead, image, imageAlt, imagePosition, extra, aside.
+ * }
+ */
+function af_echo_bay_page_hero( $opts ) {
+	$opts = wp_parse_args(
+		$opts,
+		array(
+			'eyebrow'       => '',
+			'kicker'        => '',
+			'title'         => '',
+			'lead'          => '',
+			'image'         => '',
+			'imageAlt'      => '',
+			'imagePosition' => 'center',
+			'extra'         => '',
+			'aside'         => '',
+		)
+	);
+	?>
+	<section class="page-hero">
+		<div class="page-hero__media" aria-hidden="true">
+			<img src="<?php echo esc_url( afeb_image( $opts['image'] ) ); ?>" alt="<?php echo esc_attr( $opts['imageAlt'] ); ?>" style="object-position:<?php echo esc_attr( $opts['imagePosition'] ); ?>;" />
+			<div class="page-hero__overlay"></div>
+			<div class="grid-lines-light" style="position:absolute;inset:0;opacity:0.7;"></div>
+		</div>
+
+		<div class="shell page-hero__inner">
+			<div class="page-hero__main">
+				<?php if ( ! empty( $opts['eyebrow'] ) ) : ?>
+					<div class="reveal"><p class="eyebrow text-copper"><?php echo esc_html( $opts['eyebrow'] ); ?></p></div>
+				<?php endif; ?>
+				<?php if ( ! empty( $opts['kicker'] ) ) : ?>
+					<div class="reveal"><p class="page-hero__kicker"><?php echo esc_html( $opts['kicker'] ); ?></p></div>
+				<?php endif; ?>
+				<div class="reveal">
+					<h1 class="page-hero__title"><?php echo esc_html( $opts['title'] ); ?></h1>
+				</div>
+				<?php if ( ! empty( $opts['lead'] ) ) : ?>
+					<div class="reveal"><p class="page-hero__lead"><?php echo esc_html( $opts['lead'] ); ?></p></div>
+				<?php endif; ?>
+				<?php if ( ! empty( $opts['extra'] ) ) : ?>
+					<div class="reveal"><p class="page-hero__para"><?php echo esc_html( $opts['extra'] ); ?></p></div>
+				<?php endif; ?>
+			</div>
+			<?php if ( ! empty( $opts['aside'] ) ) : ?>
+				<div class="page-hero__aside reveal"><?php echo wp_kses_post( $opts['aside'] ); ?></div>
+			<?php endif; ?>
+		</div>
+	</section>
+	<?php
+}
+
+/**
+ * Document title and meta description per page.
+ *
+ * Templates set $afeb_title / $afeb_description before get_header().
+ */
+function af_echo_bay_document_title() {
+	$title = isset( $GLOBALS['afeb_title'] ) ? $GLOBALS['afeb_title'] : '';
+	if ( '' !== $title ) {
+		return $title;
+	}
+
+	$content = af_echo_bay_content();
+	if ( is_front_page() ) {
+		return $content['company']['name'] . ' | ' . $content['hero']['title'];
+	}
+	if ( is_page() ) {
+		return get_the_title() . ' – ' . $content['company']['name'];
+	}
+	return $content['company']['name'] . ' | ' . $content['hero']['title'];
+}
+add_filter( 'pre_get_document_title', 'af_echo_bay_document_title' );
+
+function af_echo_bay_meta_description() {
+	if ( isset( $GLOBALS['afeb_description'] ) && '' !== $GLOBALS['afeb_description'] ) {
+		echo '<meta name="description" content="' . esc_attr( $GLOBALS['afeb_description'] ) . '" />';
+		return;
+	}
+	$content = af_echo_bay_content();
+	echo '<meta name="description" content="' . esc_attr( $content['company']['tagline'] ) . '" />';
+}
+add_action( 'wp_head', 'af_echo_bay_meta_description', 5 );
+
+/**
+ * Open Graph tags.
+ */
+function af_echo_bay_og_tags() {
+	$content = af_echo_bay_content();
+	$title   = isset( $GLOBALS['afeb_title'] ) && '' !== $GLOBALS['afeb_title'] ? $GLOBALS['afeb_title'] : $content['company']['name'] . ' | ' . $content['hero']['title'];
+	$desc    = isset( $GLOBALS['afeb_description'] ) && '' !== $GLOBALS['afeb_description'] ? $GLOBALS['afeb_description'] : $content['company']['tagline'];
+
+	echo '<meta property="og:type" content="website" />' . "\n";
+	echo '<meta property="og:site_name" content="' . esc_attr( $content['company']['name'] ) . '" />' . "\n";
+	echo '<meta property="og:title" content="' . esc_attr( $title ) . '" />' . "\n";
+	echo '<meta property="og:description" content="' . esc_attr( $desc ) . '" />' . "\n";
+}
+add_action( 'wp_head', 'af_echo_bay_og_tags', 6 );
