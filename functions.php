@@ -12,6 +12,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 define( 'AFEB_VERSION', '2.0.0' );
 
 /**
+ * Resolve a theme asset URL for an image filename.
+ *
+ * @param string $file Image file name relative to assets/images.
+ * @return string Full URL to the image.
+ */
+function afeb_image( $file ) {
+	return esc_url( get_template_directory_uri() . '/assets/images/' . $file );
+}
+
+/**
  * Theme setup.
  */
 function af_echo_bay_setup() {

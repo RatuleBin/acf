@@ -172,6 +172,36 @@ ul, ol {
 .text-balance { text-wrap: balance; }
 
 /* ------------------------------------------------------------------------
+   Utility classes
+   ------------------------------------------------------------------------ */
+.w-full { width: 100%; }
+
+.bg-ink\/40 { background-color: rgba(18, 16, 15, 0.4); }
+
+.formed-sep {
+	display: none;
+	height: 1.25rem;
+	width: 1px;
+	background-color: var(--echo);
+}
+@media (min-width: 640px) {
+	.formed-sep { display: block; }
+}
+
+/* Main column — keeps the footer pushed to the bottom of the page. */
+.afeb-main {
+	flex: 1 0 auto;
+	display: block;
+	outline: none;
+}
+
+body.afeb-theme {
+	display: flex;
+	flex-direction: column;
+	min-height: 100vh;
+}
+
+/* ------------------------------------------------------------------------
    Eyebrow
    ------------------------------------------------------------------------ */
 .eyebrow {
@@ -444,6 +474,7 @@ ul, ol {
 	transition: border-color 0.3s ease;
 }
 .nav-toggle:hover { border-color: rgba(18, 16, 15, 0.45); }
+.nav-toggle__label { line-height: 1; }
 .nav-toggle__bars {
 	position: relative;
 	display: block;
