@@ -14,16 +14,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Resolve a theme asset URL for an image filename.
- *
- * @param string $file Image file name relative to assets/images.
- * @return string Full URL to the image.
- */
-function afeb_image( $file ) {
-	return esc_url( get_template_directory_uri() . '/assets/images/' . $file );
-}
-
-/**
  * Get the full AF Echo Bay content array.
  *
  * @return array

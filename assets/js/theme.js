@@ -30,6 +30,7 @@
 
 		var toggle = header.querySelector( '.nav-toggle' );
 		var progress = header.querySelector( '.scroll-progress' );
+		var label = toggle ? toggle.querySelector( '.nav-toggle__label' ) : null;
 		var body = document.body;
 
 		var scrolled = false;
@@ -66,6 +67,9 @@
 			if ( toggle ) {
 				toggle.setAttribute( 'aria-expanded', open ? 'true' : 'false' );
 			}
+			if ( label ) {
+				label.textContent = open ? 'Close' : 'Menu';
+			}
 			body.style.overflow = open ? 'hidden' : '';
 		}
 
@@ -83,8 +87,8 @@
 		} );
 
 		// Close after navigating from the mobile menu
-		var mobileLinks = header.parentElement
-			? header.parentElement.querySelectorAll( '.mobile-nav a, .mobile-nav button' )
+		var mobileLinks = header
+			? header.querySelectorAll( '.mobile-nav a, .mobile-nav button' )
 			: [];
 		Array.prototype.forEach.call( mobileLinks, function ( link ) {
 			link.addEventListener( 'click', function () {

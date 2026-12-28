@@ -49,7 +49,7 @@ $services_href = af_echo_bay_route_link( '/services' );
 					<span class="scope-index__label"><?php esc_html_e( 'Formed by', 'af-echo-bay' ); ?></span>
 					<div style="margin-top:1rem;display:flex;flex-wrap:wrap;align-items:center;gap:1.25rem 1.25rem;">
 						<span class="story-quote" style="font-size:1.08rem;font-weight:700;"><?php esc_html_e( 'AF Echo Bay Construction Group', 'af-echo-bay' ); ?></span>
-						<span style="display:none;height:1.25rem;width:1px;background:var(--echo);" class="formed-sep" aria-hidden="true"></span>
+						<span class="formed-sep" aria-hidden="true"></span>
 						<span class="story-quote" style="font-size:1.08rem;font-weight:700;"><?php esc_html_e( 'WB Melback', 'af-echo-bay' ); ?></span>
 					</div>
 				</div>
