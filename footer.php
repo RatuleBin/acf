@@ -26,12 +26,8 @@ $footer_links = array_values(
 		<div class="shell site-footer__main">
 			<div class="footer-brand">
 				<a class="brand" href="<?php echo esc_url( af_echo_bay_route_link( '/' ) ); ?>" aria-label="<?php esc_attr_e( 'AF Echo Bay home', 'af-echo-bay' ); ?>">
-					<img class="brand__logo" src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/echo-bay-logo.png' ); ?>" alt="<?php esc_attr_e( 'AF Echo Bay Construction Group Corp. logo', 'af-echo-bay' ); ?>" width="600" height="541" />
-					<span class="brand__text">
-						<span class="brand__name"><?php echo esc_html( $company['name'] ); ?></span>
-						<span class="brand__sub"><?php esc_html_e( 'Construction Group Corp.', 'af-echo-bay' ); ?></span>
-					</span>
-				</a>
+				<img class="brand__logo" src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/echo-bay-logo.png' ); ?>" alt="<?php esc_attr_e( 'AF Echo Bay Construction Group Corp. logo', 'af-echo-bay' ); ?>" width="600" height="541" />
+			</a>
 				<p class="footer-brand__tagline"><?php echo esc_html( $company['footerTagline'] ); ?></p>
 			</div>
 
