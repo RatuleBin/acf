@@ -125,7 +125,8 @@ function af_echo_bay_route_link( $route ) {
 function af_echo_bay_content() {
 	static $content = null;
 	if ( null === $content ) {
-		$content = require get_template_directory() . '/includes/content.php';
+		require_once get_template_directory() . '/includes/content.php';
+		$content = afeb_content();
 	}
 	return $content;
 }
