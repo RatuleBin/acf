@@ -26,6 +26,19 @@ if ( is_front_page() ) {
 	<meta charset="UTF-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 	<meta name="theme-color" content="#FCFCFC" />
+	<script>
+		// Mark JS as active before paint so CSS only hides .reveal content
+		// when JavaScript is running. Content is visible by default.
+		document.documentElement.classList.add( 'js' );
+		// Safety net: if the main bundle fails to load, force reveals visible.
+		window.__afebRevealFallback = setTimeout( function () {
+			var reveals = document.querySelectorAll( '.reveal' );
+			for ( var i = 0; i < reveals.length; i++ ) {
+				reveals[i].classList.add( 'is-visible' );
+			}
+		}, 8000 );
+	</script>
+	<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 	<?php wp_head(); ?>
 	<link rel="icon" href="<?php echo esc_url( get_template_directory_uri() . '/assets/images/echo-bay-logo.png' ); ?>" type="image/png" />
 </head>

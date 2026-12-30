@@ -363,13 +363,17 @@ body.afeb-theme {
    Reveal on scroll
    ------------------------------------------------------------------------ */
 .reveal {
-	opacity: 0;
-	transform: translateY(24px);
 	transition:
 		opacity 0.8s var(--ease-smooth),
 		transform 0.8s var(--ease-smooth);
 }
-.reveal.is-visible {
+/* Only hide reveal content when JavaScript is active — so text never
+   gets stuck invisible if the script fails to load or errors. */
+html.js .reveal {
+	opacity: 0;
+	transform: translateY(24px);
+}
+html.js .reveal.is-visible {
 	opacity: 1;
 	transform: none;
 }
@@ -1799,10 +1803,12 @@ body.afeb-theme {
 		transition-duration: 0.001ms !important;
 	}
 	.reveal { opacity: 1; transform: none; }
+	html.js .reveal { opacity: 1; transform: none; }
 	.marquee__track { animation: none; }
 }
 
 @media print {
 	.reveal { opacity: 1 !important; transform: none !important; }
+	html.js .reveal { opacity: 1 !important; transform: none !important; }
 	.site-header, .back-to-top, .mobile-nav { display: none !important; }
 }

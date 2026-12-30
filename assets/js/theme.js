@@ -103,6 +103,13 @@
 	   Reveal on scroll
 	   ----------------------------------------------------------------- */
 	function initReveal() {
+		// The main bundle loaded — clear the inline fallback timer so it
+		// does not force reveals visible if this script is working.
+		if ( window.__afebRevealFallback ) {
+			clearTimeout( window.__afebRevealFallback );
+			window.__afebRevealFallback = null;
+		}
+
 		var reveals = document.querySelectorAll( '.reveal' );
 		if ( ! reveals.length ) {
 			return;
