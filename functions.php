@@ -228,38 +228,38 @@ function af_echo_bay_region_map() {
 			<svg viewBox="0 0 <?php echo esc_attr( $view_w ); ?> <?php echo esc_attr( $view_h ); ?>" role="img" aria-label="<?php esc_attr_e( 'Schematic map showing Gingolx, Nisga’a Nation in relation to Terrace, Kitimat and Prince Rupert in Northwest British Columbia', 'af-echo-bay' ); ?>">
 				<defs>
 					<radialGradient id="afeb-hub-glow" cx="50%" cy="50%" r="50%">
-						<stop offset="0%" stop-color="#D71D22" stop-opacity="0.34" />
-						<stop offset="55%" stop-color="#D71D22" stop-opacity="0.1" />
-						<stop offset="100%" stop-color="#D71D22" stop-opacity="0" />
+						<stop offset="0%" stop-color="#da2227" stop-opacity="0.34" />
+						<stop offset="55%" stop-color="#da2227" stop-opacity="0.1" />
+						<stop offset="100%" stop-color="#da2227" stop-opacity="0" />
 					</radialGradient>
 					<linearGradient id="afeb-map-bg" x1="0" y1="0" x2="1" y2="1">
-						<stop offset="0%" stop-color="#191716" />
-						<stop offset="100%" stop-color="#0E0D0C" />
+						<stop offset="0%" stop-color="#1c1a19" />
+						<stop offset="100%" stop-color="#12100f" />
 					</linearGradient>
 				</defs>
 				<rect width="<?php echo esc_attr( $view_w ); ?>" height="<?php echo esc_attr( $view_h ); ?>" fill="url(#afeb-map-bg)" />
 
 				<g aria-hidden="true">
 					<?php foreach ( $lat_lines as $lat ) : $ly = $project( $lon_min, $lat )['y']; ?>
-						<line x1="<?php echo esc_attr( $pad_x - 14 ); ?>" x2="<?php echo esc_attr( $view_w - $pad_x + 14 ); ?>" y1="<?php echo esc_attr( $ly ); ?>" y2="<?php echo esc_attr( $ly ); ?>" stroke="#EFECE6" stroke-opacity="0.08" stroke-width="1" />
-						<text x="<?php echo esc_attr( $pad_x - 8 ); ?>" y="<?php echo esc_attr( $ly - 7 ); ?>" text-anchor="end" fill="#EFECE6" fill-opacity="0.3" style="font-size:10px;font-weight:500;letter-spacing:0.08em;"><?php echo esc_html( ( $lat % 1 === 0 ? $lat . '.0°N' : $lat . '°N' ) ); ?></text>
+						<line x1="<?php echo esc_attr( $pad_x - 14 ); ?>" x2="<?php echo esc_attr( $view_w - $pad_x + 14 ); ?>" y1="<?php echo esc_attr( $ly ); ?>" y2="<?php echo esc_attr( $ly ); ?>" stroke="#efece6" stroke-opacity="0.08" stroke-width="1" />
+						<text x="<?php echo esc_attr( $pad_x - 8 ); ?>" y="<?php echo esc_attr( $ly - 7 ); ?>" text-anchor="end" fill="#efece6" fill-opacity="0.3" style="font-size:10px;font-weight:500;letter-spacing:0.08em;"><?php echo esc_html( ( $lat % 1 === 0 ? $lat . '.0°N' : $lat . '°N' ) ); ?></text>
 					<?php endforeach; ?>
 					<?php foreach ( $lon_lines as $lon ) : $lx = $project( $lon, $lat_min )['x']; ?>
-						<line x1="<?php echo esc_attr( $lx ); ?>" x2="<?php echo esc_attr( $lx ); ?>" y1="<?php echo esc_attr( $pad_y - 14 ); ?>" y2="<?php echo esc_attr( $view_h - $pad_y + 14 ); ?>" stroke="#EFECE6" stroke-opacity="0.08" stroke-width="1" />
-						<text x="<?php echo esc_attr( $lx ); ?>" y="<?php echo esc_attr( $view_h - $pad_y + 28 ); ?>" text-anchor="middle" fill="#EFECE6" fill-opacity="0.3" style="font-size:10px;font-weight:500;letter-spacing:0.08em;"><?php echo esc_html( abs( $lon ) . '°W' ); ?></text>
+						<line x1="<?php echo esc_attr( $lx ); ?>" x2="<?php echo esc_attr( $lx ); ?>" y1="<?php echo esc_attr( $pad_y - 14 ); ?>" y2="<?php echo esc_attr( $view_h - $pad_y + 14 ); ?>" stroke="#efece6" stroke-opacity="0.08" stroke-width="1" />
+						<text x="<?php echo esc_attr( $lx ); ?>" y="<?php echo esc_attr( $view_h - $pad_y + 28 ); ?>" text-anchor="middle" fill="#efece6" fill-opacity="0.3" style="font-size:10px;font-weight:500;letter-spacing:0.08em;"><?php echo esc_html( abs( $lon ) . '°W' ); ?></text>
 					<?php endforeach; ?>
 				</g>
 
 				<g aria-hidden="true" transform="translate(<?php echo esc_attr( $view_w - $pad_x - 6 ); ?> <?php echo esc_attr( $pad_y - 6 ); ?>)">
-					<line x1="0" y1="0" x2="0" y2="38" stroke="#EFECE6" stroke-opacity="0.3" stroke-width="1" />
-					<path d="M0 0 L-4.5 10 H4.5 Z" fill="#EFECE6" fill-opacity="0.55" />
-					<text x="0" y="-9" text-anchor="middle" fill="#EFECE6" fill-opacity="0.5" style="font-size:11px;font-weight:600;letter-spacing:0.12em;">N</text>
+					<line x1="0" y1="0" x2="0" y2="38" stroke="#efece6" stroke-opacity="0.3" stroke-width="1" />
+					<path d="M0 0 L-4.5 10 H4.5 Z" fill="#efece6" fill-opacity="0.55" />
+					<text x="0" y="-9" text-anchor="middle" fill="#efece6" fill-opacity="0.5" style="font-size:11px;font-weight:600;letter-spacing:0.12em;">N</text>
 				</g>
 
 				<circle cx="<?php echo esc_attr( $hub['x'] ); ?>" cy="<?php echo esc_attr( $hub['y'] ); ?>" r="104" fill="url(#afeb-hub-glow)" />
-				<circle cx="<?php echo esc_attr( $hub['x'] ); ?>" cy="<?php echo esc_attr( $hub['y'] ); ?>" r="56" fill="none" stroke="#D71D22" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="3 7" />
-				<circle cx="<?php echo esc_attr( $hub['x'] ); ?>" cy="<?php echo esc_attr( $hub['y'] ); ?>" r="32" fill="none" stroke="#D71D22" stroke-opacity="0.45" stroke-width="1" />
-				<circle cx="<?php echo esc_attr( $hub['x'] ); ?>" cy="<?php echo esc_attr( $hub['y'] ); ?>" r="15" fill="none" stroke="#F04A3A" stroke-opacity="0.7" stroke-width="1" class="map-ping" style="transform-box:fill-box;transform-origin:center;" />
+				<circle cx="<?php echo esc_attr( $hub['x'] ); ?>" cy="<?php echo esc_attr( $hub['y'] ); ?>" r="56" fill="none" stroke="#da2227" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="3 7" />
+				<circle cx="<?php echo esc_attr( $hub['x'] ); ?>" cy="<?php echo esc_attr( $hub['y'] ); ?>" r="32" fill="none" stroke="#da2227" stroke-opacity="0.45" stroke-width="1" />
+				<circle cx="<?php echo esc_attr( $hub['x'] ); ?>" cy="<?php echo esc_attr( $hub['y'] ); ?>" r="15" fill="none" stroke="#e8383d" stroke-opacity="0.7" stroke-width="1" class="map-ping" style="transform-box:fill-box;transform-origin:center;" />
 
 				<g aria-hidden="true">
 					<?php foreach ( $centres as $i => $centre ) :
@@ -269,23 +269,23 @@ function af_echo_bay_region_map() {
 						$bend = ( $i % 2 === 0 ? 1 : -1 ) * 30;
 						$cx = ( $hub['x'] + $centre['x'] ) / 2 + ( -$dy / $len ) * $bend;
 						$cy = ( $hub['y'] + $centre['y'] ) / 2 + ( $dx / $len ) * $bend; ?>
-						<path d="M<?php echo esc_attr( $hub['x'] ); ?> <?php echo esc_attr( $hub['y'] ); ?> Q<?php echo esc_attr( round( $cx, 1 ) ); ?> <?php echo esc_attr( round( $cy, 1 ) ); ?> <?php echo esc_attr( round( $centre['x'], 1 ) ); ?> <?php echo esc_attr( round( $centre['y'], 1 ) ); ?>" fill="none" stroke="#EFECE6" stroke-opacity="0.24" stroke-width="1.2" stroke-dasharray="2 7" stroke-linecap="round" />
+						<path d="M<?php echo esc_attr( $hub['x'] ); ?> <?php echo esc_attr( $hub['y'] ); ?> Q<?php echo esc_attr( round( $cx, 1 ) ); ?> <?php echo esc_attr( round( $cy, 1 ) ); ?> <?php echo esc_attr( round( $centre['x'], 1 ) ); ?> <?php echo esc_attr( round( $centre['y'], 1 ) ); ?>" fill="none" stroke="#efece6" stroke-opacity="0.24" stroke-width="1.2" stroke-dasharray="2 7" stroke-linecap="round" />
 					<?php endforeach; ?>
 				</g>
 
 				<?php foreach ( $centres as $centre ) :
 					$right = isset( $label_side[ $centre['name'] ] ) && 'left' !== $label_side[ $centre['name'] ]; ?>
 					<g>
-						<circle cx="<?php echo esc_attr( $centre['x'] ); ?>" cy="<?php echo esc_attr( $centre['y'] ); ?>" r="9" fill="#12100F" stroke="#EFECE6" stroke-opacity="0.3" />
-						<circle cx="<?php echo esc_attr( $centre['x'] ); ?>" cy="<?php echo esc_attr( $centre['y'] ); ?>" r="4" fill="#EFECE6" fill-opacity="0.92" />
-						<text x="<?php echo esc_attr( $centre['x'] + ( $right ? 16 : -16 ) ); ?>" y="<?php echo esc_attr( $centre['y'] + 5 ); ?>" text-anchor="<?php echo esc_attr( $right ? 'start' : 'end' ); ?>" fill="#EFECE6" fill-opacity="0.8" style="font-size:15px;font-weight:600;"><?php echo esc_html( $centre['name'] ); ?></text>
+						<circle cx="<?php echo esc_attr( $centre['x'] ); ?>" cy="<?php echo esc_attr( $centre['y'] ); ?>" r="9" fill="#12100f" stroke="#efece6" stroke-opacity="0.3" />
+						<circle cx="<?php echo esc_attr( $centre['x'] ); ?>" cy="<?php echo esc_attr( $centre['y'] ); ?>" r="4" fill="#efece6" fill-opacity="0.92" />
+						<text x="<?php echo esc_attr( $centre['x'] + ( $right ? 16 : -16 ) ); ?>" y="<?php echo esc_attr( $centre['y'] + 5 ); ?>" text-anchor="<?php echo esc_attr( $right ? 'start' : 'end' ); ?>" fill="#efece6" fill-opacity="0.8" style="font-size:15px;font-weight:600;"><?php echo esc_html( $centre['name'] ); ?></text>
 					</g>
 				<?php endforeach; ?>
 
 				<g>
-					<rect x="<?php echo esc_attr( $hub['x'] - 6 ); ?>" y="<?php echo esc_attr( $hub['y'] - 6 ); ?>" width="12" height="12" transform="rotate(45 <?php echo esc_attr( $hub['x'] ); ?> <?php echo esc_attr( $hub['y'] ); ?>)" fill="#D71D22" stroke="#FCFCFC" stroke-width="1.6" />
-					<text x="<?php echo esc_attr( $hub['x'] + 26 ); ?>" y="<?php echo esc_attr( $hub['y'] - 16 ); ?>" fill="#EFECE6" style="font-size:19px;font-weight:700;">Gingolx,</text>
-					<text x="<?php echo esc_attr( $hub['x'] + 26 ); ?>" y="<?php echo esc_attr( $hub['y'] + 4 ); ?>" fill="#EFECE6" style="font-size:19px;font-weight:700;">Nisga’a Nation</text>
+					<rect x="<?php echo esc_attr( $hub['x'] - 6 ); ?>" y="<?php echo esc_attr( $hub['y'] - 6 ); ?>" width="12" height="12" transform="rotate(45 <?php echo esc_attr( $hub['x'] ); ?> <?php echo esc_attr( $hub['y'] ); ?>)" fill="#da2227" stroke="#fcfcfc" stroke-width="1.6" />
+					<text x="<?php echo esc_attr( $hub['x'] + 26 ); ?>" y="<?php echo esc_attr( $hub['y'] - 16 ); ?>" fill="#efece6" style="font-size:19px;font-weight:700;">Gingolx,</text>
+					<text x="<?php echo esc_attr( $hub['x'] + 26 ); ?>" y="<?php echo esc_attr( $hub['y'] + 4 ); ?>" fill="#efece6" style="font-size:19px;font-weight:700;">Nisga’a Nation</text>
 				</g>
 			</svg>
 		</div>
