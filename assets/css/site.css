@@ -544,7 +544,7 @@ body.afeb-theme {
 	font-size: 0.6rem;
 	font-weight: 600;
 	letter-spacing: 0.2em;
-	color: rgba(18, 16, 15, 0.3);
+	color: rgba(18, 16, 15, 0.5);
 }
 .mobile-nav__link[aria-current="page"] .mobile-nav__num { color: var(--echo); }
 .mobile-nav__foot {
@@ -560,7 +560,7 @@ body.afeb-theme {
 	font-weight: 600;
 	text-transform: uppercase;
 	letter-spacing: 0.24em;
-	color: rgba(18, 16, 15, 0.4);
+	color: rgba(18, 16, 15, 0.55);
 }
 .mobile-nav__contact a.email {
 	margin-top: 0.5rem;
@@ -1034,7 +1034,7 @@ body.afeb-theme {
 	font-weight: 700;
 	text-transform: uppercase;
 	letter-spacing: 0.22em;
-	color: rgba(18, 16, 15, 0.4);
+	color: rgba(18, 16, 15, 0.55);
 }
 .approach-item__title {
 	margin-top: 0.75rem;
@@ -1168,7 +1168,7 @@ body.afeb-theme {
 	font-weight: 600;
 	text-transform: uppercase;
 	letter-spacing: 0.26em;
-	color: rgba(18, 16, 15, 0.4);
+	color: rgba(18, 16, 15, 0.55);
 }
 .scope-index__list { margin-top: 1.25rem; display: flex; flex-direction: column; gap: 0.125rem; }
 .scope-index__link {
@@ -1193,7 +1193,7 @@ body.afeb-theme {
 	letter-spacing: 0.16em;
 	color: var(--echo);
 }
-.scope-index__link:not(.is-active) .scope-index__num { color: rgba(18, 16, 15, 0.3); }
+.scope-index__link:not(.is-active) .scope-index__num { color: rgba(18, 16, 15, 0.5); }
 .scope-index__name {
 	font-family: var(--font-display);
 	font-size: 0.9rem;
@@ -1430,7 +1430,7 @@ body.afeb-theme {
 	letter-spacing: 0.2em;
 	color: rgba(18, 16, 15, 0.55);
 }
-.form-label .optional { font-weight: 500; letter-spacing: 0.14em; color: rgba(18, 16, 15, 0.3); }
+.form-label .optional { font-weight: 500; letter-spacing: 0.14em; color: rgba(18, 16, 15, 0.5); }
 .form-input,
 .form-select,
 .form-textarea {
@@ -1445,7 +1445,7 @@ body.afeb-theme {
 	color: var(--ink);
 	transition: border-color 0.3s var(--ease-smooth), background-color 0.3s var(--ease-smooth), box-shadow 0.3s var(--ease-smooth);
 }
-.form-input::placeholder, .form-textarea::placeholder { color: rgba(18, 16, 15, 0.3); }
+.form-input::placeholder, .form-textarea::placeholder { color: rgba(18, 16, 15, 0.45); }
 .form-input:hover, .form-select:hover, .form-textarea:hover {
 	border-color: rgba(18, 16, 15, 0.3);
 }
@@ -1534,7 +1534,7 @@ body.afeb-theme {
 }
 .contact-card__email:hover { color: var(--copper); }
 .contact-card__loc { margin-top: 2rem; border-top: 1px solid rgba(239, 236, 230, 0.1); padding-top: 1.75rem; }
-.contact-card__loc-label { font-family: var(--font-sans); font-size: 0.62rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.24em; color: rgba(239, 236, 230, 0.4); }
+.contact-card__loc-label { font-family: var(--font-sans); font-size: 0.62rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.24em; color: rgba(239, 236, 230, 0.6); }
 .contact-card__addr { margin-top: 0.75rem; font-size: 0.97rem; line-height: 1.6; color: rgba(239, 236, 230, 0.7); }
 .contact-card__addr strong { font-weight: 600; color: rgba(239, 236, 230, 0.9); }
 .contact-card__cta { margin-top: 2rem; width: 100%; }
@@ -1660,7 +1660,7 @@ body.afeb-theme {
 	font-weight: 600;
 	text-transform: uppercase;
 	letter-spacing: 0.26em;
-	color: rgba(18, 16, 15, 0.45);
+	color: rgba(18, 16, 15, 0.55);
 }
 .footer-nav__list { margin-top: 1.25rem; display: flex; flex-direction: column; gap: 0.75rem; }
 .footer-nav__link {
