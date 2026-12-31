@@ -28,6 +28,19 @@ $contact_href = af_echo_bay_route_link( '/contact' );
 	);
 	?>
 
+	<!-- ======================= Discuss a Project CTA ======================= -->
+	<section class="section bg-ink section--tight">
+		<div class="shell" style="display:flex;flex-direction:column;align-items:center;gap:1.25rem;text-align:center;">
+			<p class="eyebrow text-copper reveal"><?php esc_html_e( 'START A CONVERSATION', 'af-echo-bay' ); ?></p>
+			<h2 class="reveal" style="font-family:var(--font-display);font-size:clamp(1.5rem,3vw,2rem);font-weight:700;line-height:1.2;letter-spacing:-0.025em;color:var(--bone);max-width:48rem;"><?php esc_html_e( 'Have an industrial project in mind?', 'af-echo-bay' ); ?></h2>
+			<div class="reveal">
+				<a class="btn btn-primary group" href="<?php echo esc_url( $contact_href ); ?>" style="width:auto;">
+					<?php esc_html_e( 'Discuss a Project', 'af-echo-bay' ); ?><?php echo wp_kses_post( $arrow ); ?>
+				</a>
+			</div>
+		</div>
+	</section>
+
 	<!-- ======================= Industry sectors ======================= -->
 	<section class="section bg-paper">
 		<div class="shell">

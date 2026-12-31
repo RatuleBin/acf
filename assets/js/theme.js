@@ -190,12 +190,12 @@
 	   Services scope index — highlight the active row
 	   ----------------------------------------------------------------- */
 	function initServicesIndex() {
-		var index = document.querySelector( '.scope-index' );
+		var index = document.querySelector( '.scope-bar, .scope-index' );
 		if ( ! index ) {
 			return;
 		}
 
-		var links = Array.prototype.slice.call( index.querySelectorAll( '.scope-index__link' ) );
+		var links = Array.prototype.slice.call( index.querySelectorAll( '.scope-bar__link, .scope-index__link' ) );
 		var rows = links
 			.map( function ( link ) {
 				return document.getElementById( link.getAttribute( 'data-target' ) );
