@@ -565,15 +565,10 @@ add_action( 'wp', 'afeb_page_cache_start', 1 );
  * Can also be triggered manually by flushing the cache.
  */
 function afeb_page_cache_flush() {
-	// We cannot enumerate transient keys directly, so clear the
-	// cache by invalidating the known cache keys. For a small site
-	// this is sufficient; the object cache is cleared wholesale below.
-	if ( function_exists( 'wp_cache_flush' ) ) {
-		// Flush only our namespace via the object cache group.
-		global $wp_object_cache;
-		if ( isset( $wp_object_cache ) ) {
-			$wp_object_cache->delete_group( 'afeb_page_cache' );
-		}
+	// Clear the object-cache group. The transient fallback keys cannot
+	// be enumerated directly, but they expire after 1 hour on their own.
+	if ( function_exists( 'wp_cache_delete_group' ) ) {
+		wp_cache_delete_group( 'afeb_page_cache' );
 	}
 }
 

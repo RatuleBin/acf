@@ -35,7 +35,7 @@ function afeb_content() {
 
 	$company = array(
 		'name'          => 'AF Echo Bay',
-		'email'         => 'info@afechobay.com',
+		'email'         => 'info@afechobay.ca',
 		'tagline'       => 'Building capacity. Creating opportunity. Delivering projects.',
 		'footerTagline' => 'Building capacity. Creating opportunity. Delivering projects.',
 		'locationLabel' => 'Territory / Location',
