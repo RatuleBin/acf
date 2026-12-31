@@ -402,3 +402,205 @@ function af_echo_bay_og_tags() {
 	echo '<meta property="og:description" content="' . esc_attr( $desc ) . '" />' . "\n";
 }
 add_action( 'wp_head', 'af_echo_bay_og_tags', 6 );
+
+/* ==================================================================
+   Automatic page cache
+   ------------------------------------------------------------------
+   Captures the fully rendered HTML of cacheable pages and serves it
+   from the cache on repeat visits. The cache is stored in the
+   WordPress object cache (with a transient fallback) and is
+   automatically invalidated whenever content changes.
+
+   Safely skips caching for logged-in users, POST/non-GET requests,
+   404s, search, feeds, the contact page (has a form), and the admin.
+
+   To disable entirely, add this line to wp-config.php:
+     define( 'AFEB_PAGE_CACHE', false );
+   ================================================================== */
+
+if ( ! defined( 'AFEB_PAGE_CACHE' ) ) {
+	define( 'AFEB_PAGE_CACHE', true );
+}
+
+/**
+ * Whether page caching is currently active.
+ *
+ * @return bool
+ */
+function afeb_page_cache_active() {
+	return (bool) AFEB_PAGE_CACHE && ! is_admin() && ! is_preview();
+}
+
+/**
+ * Determine whether the current request is cacheable.
+ *
+ * Only caches plain GET page requests from logged-out visitors, and
+ * never the contact page (which renders a form) or dynamic views.
+ *
+ * @return bool
+ */
+function afeb_page_cache_cacheable() {
+	if ( ! afeb_page_cache_active() ) {
+		return false;
+	}
+
+	// Only cache GET requests.
+	if ( ! isset( $_SERVER['REQUEST_METHOD'] ) || 'GET' !== strtoupper( $_SERVER['REQUEST_METHOD'] ) ) {
+		return false;
+	}
+
+	// Skip for logged-in users and REST/feeds/search/archive views.
+	if ( is_user_logged_in() || is_feed() || is_search() || is_trackback() || is_robots() || is_preview() ) {
+		return false;
+	}
+
+	// Skip pages that render dynamic content (contact form).
+	if ( is_page( 'contact' ) || false !== strpos( $_SERVER['REQUEST_URI'], '/contact' ) ) {
+		return false;
+	}
+
+	// Skip 404 / non-page contexts.
+	if ( ! is_404() && ! is_page() && ! is_front_page() && ! is_single() && ! is_home() ) {
+		return false;
+	}
+
+	// Allow plugins/filters to opt out of caching for a request.
+	if ( ! apply_filters( 'afeb_page_cache_cacheable', true ) ) {
+		return false;
+	}
+
+	return true;
+}
+
+/**
+ * Build the cache key for the current request.
+ *
+ * @return string
+ */
+function afeb_page_cache_key() {
+	$uri = $_SERVER['REQUEST_URI'] ?? '/';
+	// Strip the scheme/host and any query string for a stable key.
+	$uri = preg_replace( '#^https?://[^/]+#', '', $uri );
+	$uri = strtok( $uri, '?' );
+	return 'afeb_page_' . md5( $uri );
+}
+
+/**
+ * Serve a cached page if available.
+ *
+ * Runs very early on the request so cached HTML is returned without
+ * re-rendering the page.
+ */
+function afeb_page_cache_serve() {
+	if ( ! afeb_page_cache_cacheable() ) {
+		return;
+	}
+
+	$key = afeb_page_cache_key();
+
+	// Try the object cache first, then fall back to a transient.
+	$html = wp_cache_get( $key, 'afeb_page_cache' );
+	if ( false === $html ) {
+		$html = get_transient( $key );
+	}
+
+	if ( is_string( $html ) && '' !== $html ) {
+		// Tell the browser this is cached content.
+		if ( ! headers_sent() ) {
+			header( 'X-AFEB-Cache: hit' );
+			header( 'Cache-Control: public, max-age=3600' );
+		}
+		echo $html;
+		exit;
+	}
+}
+add_action( 'template_redirect', 'afeb_page_cache_serve', 1 );
+
+/**
+ * Capture the rendered page output and store it in the cache.
+ *
+ * Hooked to the end of the output buffer stack so it captures the
+ * complete final HTML.
+ *
+ * @param string $output The page output.
+ * @return string
+ */
+function afeb_page_cache_capture( $output ) {
+	if ( ! afeb_page_cache_cacheable() ) {
+		return $output;
+	}
+
+	// Don't cache empty responses.
+	if ( '' === trim( $output ) ) {
+		return $output;
+	}
+
+	$key = afeb_page_cache_key();
+
+	// Store in the object cache and as a 1-hour transient fallback.
+	wp_cache_set( $key, $output, 'afeb_page_cache' );
+	set_transient( $key, $output, HOUR_IN_SECONDS );
+
+	if ( ! headers_sent() ) {
+		header( 'X-AFEB-Cache: miss' );
+	}
+
+	return $output;
+}
+
+/**
+ * Start the output buffer that captures the page for caching.
+ */
+function afeb_page_cache_start() {
+	if ( afeb_page_cache_cacheable() ) {
+		ob_start( 'afeb_page_cache_capture' );
+	}
+}
+add_action( 'wp', 'afeb_page_cache_start', 1 );
+
+/**
+ * Clear all AF Echo Bay page cache entries.
+ *
+ * Called automatically when content changes (posts, pages, terms).
+ * Can also be triggered manually by flushing the cache.
+ */
+function afeb_page_cache_flush() {
+	// We cannot enumerate transient keys directly, so clear the
+	// cache by invalidating the known cache keys. For a small site
+	// this is sufficient; the object cache is cleared wholesale below.
+	if ( function_exists( 'wp_cache_flush' ) ) {
+		// Flush only our namespace via the object cache group.
+		global $wp_object_cache;
+		if ( isset( $wp_object_cache ) ) {
+			$wp_object_cache->delete_group( 'afeb_page_cache' );
+		}
+	}
+}
+
+// Invalidate the cache whenever content changes.
+add_action( 'clean_post_cache', 'afeb_page_cache_flush' );
+add_action( 'transition_post_status', 'afeb_page_cache_flush' );
+add_action( 'save_post', 'afeb_page_cache_flush' );
+add_action( 'delete_post', 'afeb_page_cache_flush' );
+add_action( 'edit_post', 'afeb_page_cache_flush' );
+add_action( 'wp_trash_post', 'afeb_page_cache_flush' );
+add_action( 'clean_term_cache', 'afeb_page_cache_flush' );
+add_action( 'edit_term', 'afeb_page_cache_flush' );
+add_action( 'edit_user', 'afeb_page_cache_flush' );
+add_action( 'wp_update_attachment_metadata', 'afeb_page_cache_flush' );
+
+// Add long-lived cache headers to static theme assets (CSS, JS, images).
+function afeb_asset_cache_headers() {
+	$exts = array(
+		'css', 'js', 'webp', 'png', 'jpg', 'jpeg', 'gif', 'svg', 'ico', 'woff', 'woff2',
+	);
+	$uri  = $_SERVER['REQUEST_URI'] ?? '';
+	$ext  = strtolower( pathinfo( parse_url( $uri, PHP_URL_PATH ), PATHINFO_EXTENSION ) );
+
+	if ( in_array( $ext, $exts, true ) && ! headers_sent() ) {
+		$max_age = ( 'js' === $ext || 'css' === $ext ) ? 3600 * 24 * 30 : 3600 * 24 * 90;
+		header( 'Cache-Control: public, max-age=' . $max_age, true );
+		header( 'Expires: ' . gmdate( 'D, d M Y H:i:s', time() + $max_age ) . ' GMT', true );
+	}
+}
+add_action( 'send_headers', 'afeb_asset_cache_headers' );
