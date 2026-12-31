@@ -218,6 +218,45 @@ function afeb_content() {
 		'eyebrow' => 'SERVICES',
 		'title'   => 'Construction & Industrial Services',
 		'lead'    => 'AF Echo Bay brings together specialized industry partners and proven service capabilities to support major projects in Nisga’a Territory and throughout Northwest British Columbia.',
+		'intro'   => array(
+			'eyebrow' => 'BROWSE THE SCOPES',
+			'title'   => 'Find your scope.',
+			'text'    => 'Eleven specialized service lines, delivered with experienced industry partners. Search by keyword — or use the scope index to jump straight to a discipline.',
+		),
+		'search'  => array(
+			'label'       => 'Search services',
+			'placeholder' => 'Try “dewatering”, “crane” or “fibre optics”…',
+			'hint'        => 'Filters the scopes below as you type.',
+			'emptyTitle'  => 'No scopes match that search.',
+			'emptyText'   => 'Try a broader keyword, clear the search, or tell us what your project needs — there is likely a partner for it.',
+			'clear'       => 'Clear search',
+		),
+		'cardCta' => 'Discuss this scope',
+		'ctaTile' => array(
+			'eyebrow' => 'SOMETHING ELSE?',
+			'title'   => 'Don’t see your scope?',
+			'text'    => 'Tell us what your project requires. AF Echo Bay connects owners and prime contractors with the partners, equipment and workforce to deliver it.',
+			'action'  => 'Discuss a Project',
+		),
+		'engage'  => array(
+			'eyebrow' => 'HOW ENGAGEMENT WORKS',
+			'title'   => 'From scope to site support.',
+			'text'    => 'A practical, partnership-driven process — regional relationships matched with proven capability.',
+			'steps'   => array(
+				array(
+					'title' => 'Share your scope',
+					'text'  => 'Tell us about the project, the work required and the timeline. One conversation is enough to start.',
+				),
+				array(
+					'title' => 'We match the capability',
+					'text'  => 'We connect your requirements with experienced industry partners, equipment and specialized resources.',
+				),
+				array(
+					'title' => 'Deliver with regional support',
+					'text'  => 'Work is delivered safely and effectively, backed by Nisga’a and Northwest BC relationships and know-how.',
+				),
+			),
+		),
 		'cta'     => array(
 			'title'  => 'Need a specialized project scope?',
 			'text'   => 'Talk with AF Echo Bay about the capability, partners and regional support your project requires.',
@@ -229,6 +268,7 @@ function afeb_content() {
 		array(
 			'slug'     => 'heavy-civil-infrastructure',
 			'name'     => 'Heavy Civil & Infrastructure',
+			'tags'     => array( 'Site preparation', 'Earthworks', 'Access roads', 'Drainage', 'Underground services' ),
 			'text'     => 'Site preparation, earthworks, excavation, access roads, drainage, underground services, industrial site development, bridge and infrastructure support, transmission infrastructure and other major civil works.',
 			'homeText' => 'Site preparation, earthworks, excavation, access roads, drainage and industrial site development.',
 			'image'    => $images['quarry'],
@@ -237,6 +277,7 @@ function afeb_content() {
 		array(
 			'slug'     => 'electrical-instrumentation',
 			'name'     => 'Electrical & Instrumentation',
+			'tags'     => array( 'Instrumentation', 'Controls', 'Fibre optics', 'Hydrovac', 'Horizontal drilling' ),
 			'text'     => 'Electrical engineering and construction, instrumentation, controls, fibre optics, hydrovac services, horizontal drilling, access matting, logistics and rail-related civil construction and maintenance.',
 			'homeText' => 'Electrical engineering and construction, instrumentation, controls, fibre optics, hydrovac and logistics.',
 			'image'    => $images['electrical'],
@@ -245,6 +286,7 @@ function afeb_content() {
 		array(
 			'slug'     => 'water-management-dewatering',
 			'name'     => 'Water Management & Dewatering',
+			'tags'     => array( 'Dewatering', 'Hydrotesting', 'Filtration', 'River diversion', 'Water treatment' ),
 			'text'     => 'Wellpoint dewatering, hydrotesting, filtration, river diversion, water transfer, water treatment, environmental spill response, dredging and dewatering.',
 			'homeText' => 'Wellpoint dewatering, hydrotesting, filtration, river diversion, water transfer and water treatment.',
 			'image'    => $images['water'],
@@ -253,6 +295,7 @@ function afeb_content() {
 		array(
 			'slug' => 'crane-rigging-heavy-lift',
 			'name' => 'Crane, Rigging & Heavy Lift',
+			'tags'     => array( 'Mobile cranes', 'Rigging', 'Heavy lifting', 'Equipment setting', 'Shutdowns' ),
 			'text' => 'Mobile crane services, rigging, heavy lifting, equipment setting, structural installation support, industrial maintenance, shutdowns and project-specific lifting requirements.',
 			'image' => $images['crane'],
 			'alt'   => 'Crane supporting a heavy lift at a construction site',
@@ -260,6 +303,7 @@ function afeb_content() {
 		array(
 			'slug' => 'millwright-welding-mechanical',
 			'name' => 'Millwright, Welding & Mechanical',
+			'tags'     => array( 'Welding', 'Machining', 'Fabrication', 'Mechanical construction', 'Industrial maintenance' ),
 			'text' => 'Millwright services, welding, machining, mobile lifting, fabrication, mechanical construction and industrial maintenance support.',
 			'image' => $images['millwright'],
 			'alt'   => 'Industrial tradesperson performing welding work',
@@ -267,6 +311,7 @@ function afeb_content() {
 		array(
 			'slug' => 'reinforcing-steel-concrete-support',
 			'name' => 'Reinforcing Steel & Concrete Support',
+			'tags'     => array( 'Estimating', 'Detailing', 'Production', 'Installation' ),
 			'text' => 'Estimating, detailing, production and installation of reinforcing steel for commercial, industrial, institutional and infrastructure projects.',
 			'image' => $images['rebar'],
 			'alt'   => 'Bundles of reinforcing steel bar for construction',
@@ -274,6 +319,7 @@ function afeb_content() {
 		array(
 			'slug' => 'coatings-fireproofing-insulation',
 			'name' => 'Coatings, Fireproofing & Insulation',
+			'tags'     => array( 'Industrial coatings', 'Blasting', 'Metalizing', 'Fireproofing', 'Insulation', 'Scaffolding' ),
 			'text' => 'Industrial coatings, blasting, metalizing, fireproofing, scaffolding, hot and cold insulation and spray foam applications.',
 			'image' => $images['millwright'],
 			'alt'   => 'Industrial welding work, representing coatings and site finishing support',
@@ -281,6 +327,7 @@ function afeb_content() {
 		array(
 			'slug' => 'environmental-site-services',
 			'name' => 'Environmental & Site Services',
+			'tags'     => array( 'Remediation', 'Reclamation', 'Demolition', 'Water treatment', 'Waste management' ),
 			'text' => 'Construction and mine-site water treatment, remediation and reclamation, demolition and decommissioning, pipe and tank cleaning, waste management and transportation.',
 			'image' => $images['environmental'],
 			'alt'   => 'Industrial water treatment pond at a Northwest BC site',
@@ -288,6 +335,7 @@ function afeb_content() {
 		array(
 			'slug' => 'quarry-aggregate-roads-rail',
 			'name' => 'Quarry, Aggregate, Roads & Rail',
+			'tags'     => array( 'Quarry development', 'Aggregate', 'Road construction', 'Rail support' ),
 			'text' => 'Quarry development, processed construction materials, major road construction, rail operations and rail-related infrastructure support.',
 			'image' => $images['quarry'],
 			'alt'   => 'Quarry and aggregate earthworks in a mountainous region',
@@ -295,6 +343,7 @@ function afeb_content() {
 		array(
 			'slug' => 'pipeline-transmission-energy-infrastructure',
 			'name' => 'Pipeline, Transmission & Energy Infrastructure',
+			'tags'     => array( 'Pipelines', 'Transmission', 'Power infrastructure', 'Dams', 'Hydroelectric' ),
 			'text' => 'Heavy civil support for pipelines, transmission systems, power infrastructure, dams, hydroelectric facilities and associated industrial construction.',
 			'image' => $images['pipeline'],
 			'alt'   => 'Large pipeline infrastructure under construction',
@@ -302,6 +351,7 @@ function afeb_content() {
 		array(
 			'slug' => 'equipment-logistics-site-support',
 			'name' => 'Equipment, Logistics & Specialized Site Support',
+			'tags'     => array( 'Equipment rental', 'Logistics', 'Remote site services', 'Camp support', 'Industrial air systems' ),
 			'text' => 'Equipment rental and project support, transportation and logistics, industrial technology and operational technology support, remote site services, camp support, industrial air systems and other specialized project requirements.',
 			'image' => $images['crane'],
 			'alt'   => 'Crane and heavy equipment supporting a construction site',
