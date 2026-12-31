@@ -51,7 +51,6 @@ function afeb_content() {
 		array( 'label' => 'Industries', 'path' => '/industries' ),
 		array( 'label' => 'Partners', 'path' => '/partners' ),
 		array( 'label' => 'Txaa Ṅitkws', 'path' => '/txaa-nitkws' ),
-		array( 'label' => 'Contact', 'path' => '/contact' ),
 	);
 
 	$hero = array(

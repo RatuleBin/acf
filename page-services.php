@@ -12,8 +12,6 @@ $GLOBALS['afeb_title']       = 'Services – ' . $c['company']['name'];
 $GLOBALS['afeb_description'] = $sp['lead'];
 
 get_header();
-$arrow       = '<svg class="btn-arrow" viewBox="0 0 20 10" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square" style="height:9px;width:18px;flex-shrink:0;"><path d="M0 5h18M13.6 1 18 5l-4.4 4" /></svg>';
-$contact_href = af_echo_bay_route_link( '/contact' );
 $total = count( $c['services'] );
 ?>
 
@@ -30,47 +28,43 @@ $total = count( $c['services'] );
 	);
 	?>
 
-	<!-- ================= Scope index + capability rows ================= -->
-	<section class="section bg-paper section--tight">
-		<div class="shell split" style="gap:3rem;align-items:start;">
-			<!-- Scope index (desktop sticky) -->
-			<aside class="col-4 reveal scope-index">
-				<p class="scope-index__label"><?php esc_html_e( 'Scope Index', 'af-echo-bay' ); ?></p>
-				<nav aria-label="<?php esc_attr_e( 'Service scopes', 'af-echo-bay' ); ?>">
-					<ul class="scope-index__list">
-						<?php $i = 0; foreach ( $c['services'] as $service ) : $i++; ?>
-							<li>
-								<button type="button" class="scope-index__link" data-target="<?php echo esc_attr( $service['slug'] ); ?>">
-									<span class="scope-index__num"><?php echo esc_html( sprintf( '%02d', $i ) ); ?></span>
-									<span class="scope-index__name"><?php echo esc_html( $service['name'] ); ?></span>
-								</button>
-							</li>
-						<?php endforeach; ?>
-					</ul>
-				</nav>
-				<div style="margin-top:2rem;border-top:1px solid rgba(18,16,15,0.12);padding-top:1.5rem;">
-					<a class="text-link" href="<?php echo esc_url( $contact_href ); ?>">
-						<?php esc_html_e( 'Discuss a Project', 'af-echo-bay' ); ?><?php echo wp_kses_post( $arrow ); ?>
-					</a>
-				</div>
-			</aside>
+	<!-- ================= Scope bar (sticky) ================= -->
+	<div class="scope-bar" id="services-scope">
+		<div class="shell scope-bar__inner">
+			<span class="scope-bar__label"><?php esc_html_e( 'Scope', 'af-echo-bay' ); ?></span>
+			<nav aria-label="<?php esc_attr_e( 'Service scopes', 'af-echo-bay' ); ?>">
+				<ul class="scope-bar__list">
+					<?php $i = 0; foreach ( $c['services'] as $service ) : $i++; ?>
+						<li>
+							<button type="button" class="scope-bar__link" data-target="<?php echo esc_attr( $service['slug'] ); ?>">
+								<span class="scope-bar__num"><?php echo esc_html( sprintf( '%02d', $i ) ); ?></span>
+								<span class="scope-bar__name"><?php echo esc_html( $service['name'] ); ?></span>
+							</button>
+					</li>
+					<?php endforeach; ?>
+				</ul>
+			</nav>
+		</div>
+	</div>
 
-			<!-- Capability rows -->
-			<div class="col-8">
+	<!-- ================= Services grid ================= -->
+	<section class="section bg-paper">
+		<div class="shell">
+			<div class="services-grid">
 				<?php $i = 0; foreach ( $c['services'] as $service ) : $i++; ?>
-					<article class="reveal service-row" id="<?php echo esc_attr( $service['slug'] ); ?>">
-						<div class="service-row__text">
-							<div class="service-row__head">
-								<span class="service-row__num"><?php echo esc_html( sprintf( '%02d', $i ) ); ?></span>
-								<span class="service-row__rule" aria-hidden="true"></span>
-							</div>
-							<h2 class="service-row__title"><?php echo esc_html( $service['name'] ); ?></h2>
-							<p><?php echo esc_html( $service['text'] ); ?></p>
-						</div>
-						<div class="service-row__media">
+					<article class="reveal svc-card" id="<?php echo esc_attr( $service['slug'] ); ?>">
+						<div class="svc-card__media">
 							<img src="<?php echo esc_url( afeb_image( $service['image'] ) ); ?>" alt="<?php echo esc_attr( $service['alt'] ); ?>" loading="lazy" decoding="async" />
-							<div class="service-row__media-overlay" aria-hidden="true"></div>
-							<span class="service-row__count"><?php echo esc_html( sprintf( '%02d / %02d', $i, $total ) ); ?></span>
+							<div class="svc-card__media-overlay" aria-hidden="true"></div>
+							<span class="svc-card__num"><?php echo esc_html( sprintf( '%02d', $i ) ); ?></span>
+						</div>
+						<div class="svc-card__body">
+							<div class="svc-card__head">
+								<h2 class="svc-card__name"><?php echo esc_html( $service['name'] ); ?></h2>
+								<span class="svc-card__count"><?php echo esc_html( sprintf( '%02d / %02d', $i, $total ) ); ?></span>
+							</div>
+							<p><?php echo esc_html( $service['text'] ); ?></p>
+							<span class="svc-card__rule" aria-hidden="true"></span>
 						</div>
 					</article>
 				<?php endforeach; ?>
