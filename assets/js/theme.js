@@ -374,7 +374,7 @@
 
 		function themeEmail() {
 			var node = document.querySelector( '[data-theme-email]' );
-			return node ? node.getAttribute( 'data-theme-email' ) : 'info@afechobay.com';
+			return node ? node.getAttribute( 'data-theme-email' ) : 'info@afechobay.ca';
 		}
 
 		if ( copyButton ) {
