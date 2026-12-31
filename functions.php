@@ -54,11 +54,40 @@ function af_echo_bay_setup() {
 add_action( 'after_setup_theme', 'af_echo_bay_setup' );
 
 /**
+ * Build a cache-busting version string from the modification times of
+ * the theme's key asset files. When any of these files changes, the
+ * version string changes, so the browser fetches the fresh asset instead
+ * of serving a stale cached copy.
+ *
+ * @return string
+ */
+function afeb_asset_version() {
+	$parts = array(
+		get_stylesheet_file(),
+		get_template_file( 'assets/css/site.css' ),
+		get_template_file( 'assets/js/theme.js' ),
+	);
+
+	$mtimes = array();
+	foreach ( $parts as $file ) {
+		if ( $file && is_file( $file ) && ( $m = @filemtime( $file ) ) ) {
+			$mtimes[] = $m;
+		}
+	}
+
+	if ( empty( $mtimes ) ) {
+		$theme = wp_get_theme();
+		return $theme->get( 'Version' );
+	}
+
+	return implode( '-', $mtimes );
+}
+
+/**
  * Enqueue styles and scripts.
  */
 function af_echo_bay_assets() {
-	$theme = wp_get_theme();
-	$ver   = $theme->get( 'Version' );
+	$ver = afeb_asset_version();
 
 	// Google Fonts — Archivo (display) and Inter (sans).
 	wp_enqueue_style(
@@ -473,7 +502,52 @@ function afeb_page_cache_cacheable() {
 }
 
 /**
+ * Build a fingerprint of the theme's key template/asset files based on
+ * their modification times. Including this in the page cache key means
+ * that when any theme file (template, CSS, JS, functions) is updated,
+ * the cache key changes — so stale cached HTML is never served and the
+ * page re-renders with the new code.
+ *
+ * @return string
+ */
+function afeb_theme_fingerprint() {
+	static $fingerprint = null;
+
+	if ( null !== $fingerprint ) {
+		return $fingerprint;
+	}
+
+	$dir = get_template_directory();
+
+	$files = array(
+		'functions.php',
+		'style.css',
+		'header.php',
+		'footer.php',
+		'index.php',
+		'front-page.php',
+		'assets/css/site.css',
+		'assets/js/theme.js',
+		'includes/content.php',
+	);
+
+	$mtimes = array();
+	foreach ( $files as $file ) {
+		$path = $dir . '/' . $file;
+		if ( is_file( $path ) && ( $m = @filemtime( $path ) ) ) {
+			$mtimes[] = $m;
+		}
+	}
+
+	$fingerprint = $mtimes ? md5( implode( '-', $mtimes ) ) : 'none';
+	return $fingerprint;
+}
+
+/**
  * Build the cache key for the current request.
+ *
+ * The key combines the request URI with the current theme fingerprint so
+ * that theme-file changes automatically invalidate cached pages.
  *
  * @return string
  */
@@ -482,7 +556,7 @@ function afeb_page_cache_key() {
 	// Strip the scheme/host and any query string for a stable key.
 	$uri = preg_replace( '#^https?://[^/]+#', '', $uri );
 	$uri = strtok( $uri, '?' );
-	return 'afeb_page_' . md5( $uri );
+	return 'afeb_page_' . afeb_theme_fingerprint() . '_' . md5( $uri );
 }
 
 /**
@@ -583,6 +657,11 @@ add_action( 'clean_term_cache', 'afeb_page_cache_flush' );
 add_action( 'edit_term', 'afeb_page_cache_flush' );
 add_action( 'edit_user', 'afeb_page_cache_flush' );
 add_action( 'wp_update_attachment_metadata', 'afeb_page_cache_flush' );
+
+// Also clear the cache when the theme is switched or updated, so a new
+// theme version never serves pages rendered with old code.
+add_action( 'switch_theme', 'afeb_page_cache_flush' );
+add_action( 'after_switch_theme', 'afeb_page_cache_flush' );
 
 // Add long-lived cache headers to static theme assets (CSS, JS, images).
 function afeb_asset_cache_headers() {
