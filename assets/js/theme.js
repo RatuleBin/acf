@@ -16,6 +16,8 @@
 		initReveal();
 		initBackToTop();
 		initServicesIndex();
+		initServicesSearch();
+		initContactPrefill();
 		initContactForm();
 	} );
 
@@ -117,6 +119,13 @@
 
 		function show( node ) {
 			node.classList.add( 'is-visible' );
+			// Clear any stagger delay once the entrance has played, so
+			// later hover transitions on the same element stay snappy.
+			if ( node.style.transitionDelay ) {
+				window.setTimeout( function () {
+					node.style.transitionDelay = '';
+				}, 1200 );
+			}
 		}
 
 		if ( typeof IntersectionObserver === 'undefined' ) {
@@ -134,6 +143,15 @@
 		}, { threshold: 0.08, rootMargin: '0px 0px -5% 0px' } );
 
 		Array.prototype.forEach.call( reveals, function ( node ) {
+			// Stagger siblings (grid cards, steps) by their column position
+			// so rows cascade in instead of appearing in lockstep.
+			var parent = node.parentNode;
+			if ( parent ) {
+				var idx = Array.prototype.indexOf.call( parent.children, node );
+				if ( idx > 0 ) {
+					node.style.transitionDelay = Math.min( ( idx % 3 ) * 90, 180 ) + 'ms';
+				}
+			}
 			var rect = node.getBoundingClientRect();
 			var viewport = window.innerHeight || document.documentElement.clientHeight;
 
@@ -208,10 +226,25 @@
 			return;
 		}
 
+		var activeId = null;
+		var reduceMotion = window.matchMedia && window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
+
 		function setActive( id ) {
+			if ( id === activeId ) {
+				return;
+			}
+			activeId = id;
 			links.forEach( function ( link ) {
-				link.classList.toggle( 'is-active', link.getAttribute( 'data-target' ) === id );
-				link.setAttribute( 'aria-current', link.getAttribute( 'data-target' ) === id ? 'true' : 'false' );
+				var isCurrent = link.getAttribute( 'data-target' ) === id;
+				link.classList.toggle( 'is-active', isCurrent );
+				if ( isCurrent ) {
+					link.setAttribute( 'aria-current', 'true' );
+					// Keep the active pill visible inside the horizontally
+					// scrolling scope bar.
+					link.scrollIntoView( { behavior: reduceMotion ? 'auto' : 'smooth', inline: 'center', block: 'nearest' } );
+				} else {
+					link.removeAttribute( 'aria-current' );
+				}
 			} );
 		}
 
@@ -240,17 +273,131 @@
 		window.addEventListener( 'scroll', onScroll, { passive: true } );
 		window.addEventListener( 'resize', onScroll );
 
-		// Clicking an index entry scrolls to the matching row.
+		// Clicking an index entry scrolls to the matching card, clearing
+		// both the fixed header and the sticky scope bar.
+		var headerEl = document.querySelector( '.site-header' );
 		links.forEach( function ( link ) {
 			link.addEventListener( 'click', function () {
 				var target = document.getElementById( link.getAttribute( 'data-target' ) );
 				if ( target ) {
-					var offset = 110;
+					var offset = ( headerEl ? headerEl.offsetHeight : 84 ) + index.offsetHeight + 16;
 					var top = target.getBoundingClientRect().top + window.pageYOffset - offset;
-					window.scrollTo( { top: top, behavior: 'smooth' } );
+					window.scrollTo( { top: top, behavior: reduceMotion ? 'auto' : 'smooth' } );
 				}
 			} );
 		} );
+	}
+
+	/* -----------------------------------------------------------------
+	   Services search — filter the scope cards as you type
+	   ----------------------------------------------------------------- */
+	function initServicesSearch() {
+		var input = document.getElementById( 'svc-search' );
+		if ( ! input ) {
+			return;
+		}
+
+		var grid = document.getElementById( 'services-grid' );
+		var empty = document.getElementById( 'svc-empty' );
+		var tile = document.getElementById( 'svc-cta-tile' );
+		var count = document.getElementById( 'svc-search-count' );
+		var fieldClear = input.parentNode ? input.parentNode.querySelector( '[data-svc-clear]' ) : null;
+		var cards = grid ? Array.prototype.slice.call( grid.querySelectorAll( '.svc-card' ) ) : [];
+
+		if ( ! cards.length ) {
+			return;
+		}
+
+		var reduceMotion = window.matchMedia && window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
+		var timer = 0;
+
+		function normalize( value ) {
+			return String( value || '' ).toLowerCase().replace( /\s+/g, ' ' ).trim();
+		}
+
+		function apply() {
+			var query = normalize( input.value );
+			var visible = 0;
+
+			cards.forEach( function ( card ) {
+				var haystack = normalize( card.getAttribute( 'data-search' ) || card.textContent );
+				var match = ! query || haystack.indexOf( query ) !== -1;
+				card.hidden = ! match;
+				if ( match ) {
+					visible++;
+					// Filtered-in cards should not stay hidden behind a
+					// reveal that already fired while they were hidden.
+					card.classList.add( 'is-visible' );
+				}
+			} );
+
+			if ( tile ) {
+				tile.hidden = Boolean( query );
+			}
+			if ( empty ) {
+				empty.hidden = ! ( query && visible === 0 );
+			}
+			if ( fieldClear ) {
+				fieldClear.hidden = ! query;
+			}
+			if ( count ) {
+				count.textContent = query
+					? ( visible === 1 ? '1 matching scope' : visible + ' matching scopes' )
+					: 'Showing all ' + cards.length + ' scopes';
+			}
+		}
+
+		input.addEventListener( 'input', function () {
+			window.clearTimeout( timer );
+			timer = window.setTimeout( apply, reduceMotion ? 0 : 120 );
+		} );
+
+		input.addEventListener( 'keydown', function ( event ) {
+			if ( event.key === 'Escape' && input.value ) {
+				input.value = '';
+				apply();
+			}
+		} );
+
+		Array.prototype.forEach.call( document.querySelectorAll( '[data-svc-clear]' ), function ( button ) {
+			button.addEventListener( 'click', function () {
+				input.value = '';
+				apply();
+				input.focus( { preventScroll: true } );
+			} );
+		} );
+
+		apply();
+	}
+
+	/* -----------------------------------------------------------------
+	   Contact prefill — ?service=Name deep links from service cards
+	   ----------------------------------------------------------------- */
+	function initContactPrefill() {
+		var field = document.querySelector( '.contact-form [name="message"]' );
+		if ( ! field ) {
+			return;
+		}
+
+		var params;
+		try {
+			params = new URLSearchParams( window.location.search );
+		} catch ( e ) {
+			return;
+		}
+
+		var service = params.get( 'service' );
+		if ( ! service ) {
+			return;
+		}
+
+		// Keep the prefill to a tidy single line of plain text.
+		service = service.replace( /[<>\r\n]/g, ' ' ).replace( /\s+/g, ' ' ).trim().slice( 0, 90 );
+		if ( ! service || field.value ) {
+			return;
+		}
+
+		field.value = "I'd like to discuss: " + service + ".\n\n";
 	}
 
 	/* -----------------------------------------------------------------
